@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Lighthouse Child Development Center in Bessemer, AL: faith-based, fully inclusive care for infants through Pre-K4 since 2014.">
 <meta property="og:type" content="website"><meta property="og:title" content="Lighthouse Child Development Center"><meta property="og:description" content="A love of learning starts here. Faith-based, fully inclusive care in Bessemer, AL since 2014.">
-<meta property="og:url" content="https://lighthouse.soulcause.com/"><meta property="og:image" content="https://lighthouse.soulcause.com/brand/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://soulcause.com/lighthouse/"><meta property="og:image" content="https://soulcause.com/lighthouse/brand/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/icon-color.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Permanent+Marker&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -199,7 +199,7 @@ Infant II: 7:00 AM – 5:30 PM</pre>
 #tabs{display:grid;gap:4px}#tabs button{text-align:left;min-height:44px;border:0;border-radius:12px;background:none;color:#fff;font:800 15px Nunito;padding:0 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}#tabs button[aria-current=true]{background:#fff;color:var(--seaD)}#tabs b{background:var(--red);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
 .secure{margin-top:auto;font-size:13px;background:rgba(0,0,0,.2);border-radius:12px;padding:10px}
 #view{padding:clamp(18px,3vw,32px);outline:none}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{background:var(--bg);border-radius:18px;padding:16px;display:grid;gap:2px;border:2px solid var(--line)}.tile span{font-weight:800;color:var(--mute);font-size:14px}.tile strong{font:600 26px Fredoka}#view h2{font-size:clamp(30px,3.6vw,40px)}.tile small{color:var(--mute)}.tile.ok{background:var(--good)}.tile.bad{background:var(--bad)}.tile.wide{max-width:520px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{background:var(--bg);border-radius:18px;padding:16px;display:grid;gap:2px;border:2px solid var(--line)}.tile span{font-weight:800;color:var(--mute);font-size:14px}.tile strong{font:600 26px Fredoka}#view h2{font-size:clamp(30px,3.6vw,40px)}.tile small{color:var(--mute)}.tile.ok{background:var(--good)}.tile.warn{background:var(--warn)}.tile.bad{background:var(--bad)}.tile.wide{max-width:520px}
 .timeline{list-style:none;padding:0;margin:0;display:grid;gap:8px}.timeline li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 14px;background:var(--bg);border-radius:12px}.timeline time{font-weight:800;color:var(--sea);white-space:nowrap}:root[data-theme=dark] .timeline time{color:var(--sun)}
 .note{color:var(--mute);font-size:15px;max-width:70ch}
 .chat{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px}.chat aside{display:grid;gap:6px;align-content:start}.chat aside button{text-align:left;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px Nunito;padding:6px 12px}.chat aside button[aria-current=true]{border-color:var(--sea)}
@@ -254,7 +254,7 @@ dialog{border:0;border-radius:20px;padding:24px;max-width:440px;background:var(-
 <footer class="band"><div class="wrap">
   <div><img src="brand/full-white.webp" alt="Lighthouse Child Development Center" width="380" height="120" style="display:block;width:100%;max-width:260px;height:auto;margin-bottom:14px">3965 Parkwood Rd<br>Bessemer, AL 35022<br>205-434-2954</div>
   <div><b>Explore</b><a href="#about">About</a><a href="#programs">Programs</a><a href="#enroll">Enroll</a><a href="#careers">Careers</a></div>
-  <div><b>Families</b><a href="#portal">Portal login</a><a href="#shop">Shop</a><a href="#partners">Partners</a></div>
+  <div><b>Families &amp; team</b><a href="#portal" data-goto="parent:today">Portal login</a><a href="#portal" data-goto="owner:cor">COR dashboard</a><a href="#portal" data-goto="owner:corp">Corporate dashboard</a><a href="#shop">Shop</a><a href="#partners">Partners</a></div>
   <div><b>Trust</b>Licensed by Alabama DHR · inspected annually by Jefferson County Health Department<br><a href="https://www.facebook.com/LighthouseChildDevelopementCenter">Facebook</a></div>
 </div></footer>
 
@@ -298,10 +298,10 @@ const S = {
     cart: store.get('cart', {}),
     phiUnlocked: false,
     children: [
-        { id: 'c1', name: 'Ava M.', room: 'Pre-K3', in: true, time: '7:42 AM', consent: true, allergy: 'Peanuts', parent: 'Jordan M.', meds: 'EpiPen on file (office)' },
+        { id: 'c1', name: 'Ava M.', room: 'Pre-K3', in: true, time: '7:42 AM', consent: true, allergy: 'Peanuts', parent: 'Jordan M.', meds: 'EpiPen on file (office)', publicOk: true },
         { id: 'c2', name: 'Eli R.', room: 'Pre-K3', in: true, time: '7:55 AM', consent: false, parent: 'Dana R.', custody: 'Today: Dana R. (Mom\'s week). Pat R. not authorized until Friday 6:00 PM.' },
         { id: 'c3', name: 'Nova T.', room: 'Pre-K3', in: false, consent: true, parent: 'Chris T.' },
-        { id: 'c4', name: 'Micah B.', room: 'Wobblers', in: true, time: '6:48 AM', consent: true, parent: 'Lee B.', custody: 'Today: Jamie B. picks up at 4:30 PM (handoff day).' },
+        { id: 'c4', name: 'Micah B.', room: 'Wobblers', in: true, time: '6:48 AM', consent: true, publicOk: true, parent: 'Lee B.', custody: 'Today: Jamie B. picks up at 4:30 PM (handoff day).' },
         { id: 'c5', name: 'Zoe K.', room: 'Infants II', in: true, time: '7:10 AM', consent: true, allergy: 'Dairy', parent: 'Sam K.' },
         { id: 'c6', name: 'Jonah P.', room: 'Pre-K4', in: true, time: '8:05 AM', consent: true, parent: 'Riley P.' },
         { id: 'c7', name: 'Lila S.', room: 'Pre-K4', in: false, consent: false, parent: 'Morgan S.' },
@@ -339,6 +339,10 @@ const S = {
         { id: 'p5', name: 'Picture day package', price: 25, cat: 'Events', scene: 4 },
         { id: 'p6', name: 'Name-label pack (60)', price: 14, cat: 'Essentials', scene: 5 },
     ],
+    social: [
+        { id: 1, text: 'Letter L week in Pre-K3: we built lighthouses from cups and flashlights! #Bessemer #preschool', by: 'Ms. Carter', kids: ['c1'], status: 'pending', at: '11:05 AM' },
+        { id: 2, text: 'Now enrolling Infants through Pre-K4. Schedule a tour: 205-434-2954', by: 'Director', kids: [], status: 'posted', at: 'Yesterday' },
+    ],
     audit: [
         { at: '8:12 AM', who: 'Tasha Carter', what: 'Viewed allergy record · Ava M.' },
         { at: '7:58 AM', who: 'System', what: 'Encrypted nightly backup verified' },
@@ -348,8 +352,8 @@ const ONBOARD = [['offer', 'Offer letter signed'], ['tax', 'I-9 and W-4 complete
 const OFFBOARD = [['time', 'Final timesheet approved'], ['keys', 'Keys, badge and fob returned'], ['access', 'Portal and door access revoked'], ['pay', 'Final pay processed'], ['roster', 'Removed from licensing staff roster'], ['file', 'Exit record filed (kept per retention policy)']];
 const COURSES = [['Safe sleep & SIDS prevention', 2], ['Recognizing and reporting child abuse', 2], ['Abeka curriculum in the classroom', 3], ['Allergy & medication administration', 1.5], ['Positive guidance & behavior', 2]];
 const TABS = {
-    owner: [['corp', 'Corporate dashboard'], ['cor', 'COR command'], ['speyro', 'Speyro.SCHOOL payments'], ['ledger', 'Ledger'], ['partners', 'Partners'], ['audit', 'Access log']],
-    admin: [['cor', 'COR command'], ['people', 'Onboard & terminate'], ['checks', 'Background checks'], ['cpe', 'CPE tracker'], ['health', 'Health log'], ['audit', 'Access log']],
+    owner: [['corp', 'Corporate dashboard'], ['cor', 'COR command'], ['speyro', 'Speyro.SCHOOL payments'], ['ledger', 'Ledger'], ['social', 'Bluesky social'], ['partners', 'Partners'], ['audit', 'Access log']],
+    admin: [['cor', 'COR command'], ['people', 'Onboard & terminate'], ['checks', 'Background checks'], ['cpe', 'CPE tracker'], ['social', 'Bluesky social'], ['health', 'Health log'], ['audit', 'Access log']],
     office: [['desk', 'Front desk'], ['ledger', 'Billing'], ['messages', 'Messages'], ['tours', 'Tours & enrollment']],
     teacher: [['roster', 'Check-in roster'], ['messages', 'Messages'], ['post', 'Post an update'], ['health', 'Health log'], ['training', 'My training']],
     parent: [['today', 'Today'], ['messages', 'Messages'], ['feed', 'Class feed'], ['pay', 'Pay tuition'], ['health', 'Health & forms']],
@@ -412,7 +416,7 @@ function renderPortal() {
     $$('.roles button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.role === S.role)));
     $('#who').textContent = WHO[S.role];
     $('#tabs').innerHTML = tabs.map(([k, l]) => `<button data-tab="${k}" aria-current="${k === S.tab}">${l}${k === 'messages' ? '<b>2</b>' : ''}</button>`).join('');
-    const views = { today, messages, feed, pay, health, roster, post, training, cor, people, checks, cpe, ledger, audit, corp, speyro, partners, desk, tours };
+    const views = { today, messages, feed, pay, health, roster, post, training, cor, people, checks, cpe, ledger, audit, corp, speyro, partners, desk, tours, social };
     $('#view').innerHTML = (views[S.tab] || today)();
 }
 function today() {
@@ -461,7 +465,7 @@ function post() {
     const mine = S.children.filter((c) => c.room === 'Pre-K3');
     return `<h2>Post an update</h2><form id="newpost" class="card form"><label for="ptext">What happened in class?</label><textarea id="ptext" rows="3" required>We read "Little Lighthouse" and drew our own beams.</textarea>
   <fieldset><legend>Tag children in this photo</legend>${mine.map((c) => `<label class="tag"><input type="checkbox" value="${c.id}" ${c.consent ? '' : 'data-noconsent'}> ${esc(c.name)}${c.consent ? '' : ' <small>(no consent · will be blurred)</small>'}</label>`).join('')}</fieldset>
-  <button class="btn">Share with Pre-K3 families</button></form><div class="posts">${S.posts.filter((p) => p.room === 'Pre-K3').map(postCard).join('')}</div>`;
+  <label class="tag"><input type="checkbox" id="pshare"> Ask the director to also share this on Lighthouse's public Bluesky</label><button class="btn">Share with Pre-K3 families</button></form><div class="posts">${S.posts.filter((p) => p.room === 'Pre-K3').map(postCard).join('')}</div>`;
 }
 function bar(v, goal) { const p = Math.min(100, Math.round(v / goal * 100)); return `<div class="bar"><i style="width:${p}%" class="${p >= 100 ? 'g' : p < 50 ? 'r' : ''}"></i></div>`; }
 function training() {
@@ -555,6 +559,26 @@ function partners() {
   <article class="card person"><header><div><strong>Speyro</strong><small>Payments · Speyro.SCHOOL</small></div><span class="chip good">Connected</span></header><p class="small">Tuition, autopay, shop orders and payouts, reported back to COR and this dashboard.</p><a href="https://speyro.com">speyro.com</a></article>
   <article class="card person"><header><div><strong>Open slot</strong><small>Health · faith · education</small></div><span class="chip info">Available</span></header><p class="small">Pediatric clinic, church or kindergarten bridge partner.</p></article></div>`;
 }
+/* --- Bluesky social (AT Protocol) --- */
+const blocked = (kids) => kids.map((id) => S.children.find((c) => c.id === id)).filter((c) => !!c && !c.publicOk);
+function social() {
+    const q = S.social.filter((p) => p.status !== 'posted'), done = S.social.filter((p) => p.status === 'posted');
+    const card = (p) => { const b = blocked(p.kids); return `<article class="card person"><header><div><strong>${esc(p.by)}</strong><small>${esc(p.at)}</small></div><span class="chip ${p.status === 'posted' ? 'good' : b.length ? 'bad' : 'warn'}">${p.status === 'posted' ? 'Posted' : b.length ? 'Blocked' : 'Needs approval'}</span></header><p class="small">${esc(p.text)}</p>${b.length ? `<p class="small"><b>Can't post publicly:</b> no public-media permission for ${b.map((c) => esc(c.name)).join(', ')}</p>` : p.status !== 'posted' ? `<button class="btn sm" data-bsky="${p.id}">Approve & post to Bluesky</button>` : ''}</article>`; };
+    return `<h2>Bluesky social</h2><div class="grid3"><div class="tile"><span>Account</span><strong style="font-size:19px">@lighthousekids.bsky.social</strong><small>placeholder handle · preview mode</small></div><div class="tile warn"><span>Waiting for approval</span><strong>${q.length}</strong></div><div class="tile ok"><span>Posted</span><strong>${done.length}</strong></div></div>
+  <form id="bskyF" class="card form" style="margin-top:16px"><label for="btext">New post</label><textarea id="btext" rows="3" maxlength="300" required>Picture day is next Friday! Order packages in the Lighthouse shop. 📸</textarea><small id="bcount">68/300</small><button class="btn">Post to Bluesky</button></form>
+  <p class="note">Rule built in: a post that shows a child goes public only when that child's guardian has signed public-media permission. Class-feed consent alone isn't enough.</p>
+  <h3>Approval queue</h3><div class="people">${q.map(card).join('') || '<p class="empty">Nothing waiting.</p>'}</div>
+  <h3>Recently posted</h3><div class="people">${done.map(card).join('')}</div>
+  <h3>Connector settings</h3><p class="note">Bluesky uses the open AT Protocol. Create an app password in Bluesky (Settings › Privacy and security › App passwords); it stays on the server, never in the page.</p>
+  <div class="codebox"><button class="btn sm ghost" data-copy="#bskycfg">Copy</button><pre id="bskycfg">BLUESKY_SERVICE=https://bsky.social
+BLUESKY_HANDLE=lighthousekids.bsky.social     # replace with the real handle
+BLUESKY_APP_PASSWORD=xxxx-xxxx-xxxx-xxxx        # server only
+
+# Server flow per post
+POST /xrpc/com.atproto.server.createSession    {identifier, password}
+POST /xrpc/com.atproto.repo.uploadBlob         image bytes (optional, up to 4 images)
+POST /xrpc/com.atproto.repo.createRecord       collection: app.bsky.feed.post</pre></div>`;
+}
 /* --- office staff --- */
 function desk() {
     const s = corStats();
@@ -641,6 +665,17 @@ const FACTS = {
 function modal(title, body) { $('#mTitle').textContent = title; $('#mBody').innerHTML = body; $('#modal').showModal(); }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2600); }
 document.addEventListener('click', (e) => {
+    const g = e.target.closest('a[data-goto]');
+    if (g) {
+        const [r, t] = g.dataset.goto.split(':');
+        S.role = r;
+        S.tab = t;
+        S.phiUnlocked = false;
+        store.set('role', S.role);
+        if (current === 'portal')
+            renderPortal();
+        return;
+    }
     const b = e.target.closest('button,[data-close]');
     if (!b)
         return;
@@ -727,6 +762,21 @@ document.addEventListener('click', (e) => {
         renderPortal();
         return;
     }
+    if (d.bsky) {
+        const p = S.social.find((x) => x.id === +d.bsky);
+        modal('Post to Bluesky', `<p>${esc(p.text)}</p><p class="note">In production this posts to Bluesky through the server connector. Here it marks the post as published on this screen only.</p><button class="btn" data-bskyok="${p.id}">Approve and post (preview)</button>`);
+        return;
+    }
+    if (d.bskyok) {
+        const p = S.social.find((x) => x.id === +d.bskyok);
+        p.status = 'posted';
+        p.at = now();
+        log('Approved Bluesky post');
+        $('#modal').close();
+        renderPortal();
+        toast('Posted (preview)');
+        return;
+    }
     if (d.order) {
         const p = S.staff.find((x) => x.id === d.order);
         p.bg = 'pending';
@@ -776,6 +826,8 @@ document.addEventListener('click', (e) => {
         navigator.clipboard?.writeText($(d.copy).innerText).then(() => toast('Copied'), () => toast('Select the text to copy'));
     }
 });
+document.addEventListener('input', (e) => { const t = e.target; if (t.id === 'btext')
+    $('#bcount').textContent = `${[...t.value].length}/300`; });
 document.addEventListener('change', (e) => {
     const i = e.target;
     if (i.dataset.step) {
@@ -796,11 +848,19 @@ document.addEventListener('submit', (e) => {
         renderPortal();
     }
     if (f.id === 'newpost') {
-        const kids = $$('input[type=checkbox]:checked', f).map((x) => x.value);
+        const kids = $$('fieldset input[type=checkbox]:checked', f).map((x) => x.value);
         S.posts.unshift({ id: Date.now(), by: 'Ms. Carter', room: 'Pre-K3', text: $('#ptext').value, at: now(), scene: S.posts.length, kids, likes: 0 });
         log('Posted class update');
+        if ($('#pshare').checked)
+            S.social.unshift({ id: Date.now(), text: $('#ptext').value, by: 'Ms. Carter', kids, status: 'pending', at: now() });
         renderPortal();
         toast('Shared with Pre-K3 families');
+    }
+    if (f.id === 'bskyF') {
+        S.social.unshift({ id: Date.now(), text: $('#btext').value, by: WHO[S.role].split(' · ')[0], kids: [], status: 'approved', at: now() });
+        log('Drafted Bluesky post');
+        renderPortal();
+        toast('Ready to post · approve it below');
     }
     if (f.id === 'hire') {
         const n = $('#hname').value.trim();

@@ -65,6 +65,11 @@
   ],
   "redirects": [
     {
+      "source": "/lighthouse",
+      "destination": "/lighthouse/",
+      "permanent": false
+    },
+    {
       "source": "/terms",
       "destination": "/legal#terms",
       "permanent": false
@@ -116,6 +121,10 @@
         }
       ],
       "destination": "/lighthouse/:path*"
+    },
+    {
+      "source": "/lighthouse/:path*",
+      "destination": "/lighthouse/index.html"
     }
   ]
 }
