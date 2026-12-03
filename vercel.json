@@ -116,6 +116,22 @@
         }
       ],
       "destination": "/lighthouse/:path*"
+    },
+    {
+      "source": "/lighthouse",
+      "destination": "/lighthouse/index.html"
+    },
+    {
+      "source": "/lighthouse/franchise",
+      "destination": "/lighthouse/franchise/index.html"
+    },
+    {
+      "source": "/lighthouse/plan",
+      "destination": "/lighthouse/plan/index.html"
+    },
+    {
+      "source": "/lighthouse/:path*",
+      "destination": "/lighthouse/index.html"
     }
   ]
 }

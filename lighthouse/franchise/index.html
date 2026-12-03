@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Franchise Territories · Lighthouse Child Development Center</title>
+<meta name="description" content="Explore 1,200 Lighthouse Child Development Center franchise territories across the U.S., with fees and market value by state and territory.">
+<meta name="robots" content="noindex">
+<meta name="application-name" content="Lighthouse Child Development Center"><meta name="apple-mobile-web-app-title" content="Lighthouse"><meta name="theme-color" content="#d83935">
+<link rel="icon" type="image/png" sizes="32x32" href="/lighthouse/brand/favicon-32.png"><link rel="icon" type="image/webp" href="/lighthouse/brand/icon-color.webp">
+<link rel="apple-touch-icon" href="/lighthouse/brand/apple-touch-icon.png"><link rel="manifest" href="/lighthouse/site.webmanifest">
+<link rel="canonical" href="https://soulcause.com/lighthouse/franchise/">
+<meta property="og:site_name" content="Lighthouse Child Development Center"><meta property="og:type" content="website"><meta property="og:title" content="Franchise Territories · Lighthouse Child Development Center"><meta property="og:description" content="Explore 1,200 Lighthouse Child Development Center franchise territories across the U.S., with fees and market value by state and territory."><meta property="og:url" content="https://soulcause.com/lighthouse/franchise/"><meta property="og:image" content="https://soulcause.com/lighthouse/brand/share-franchise.jpg"><meta property="og:image:secure_url" content="https://soulcause.com/lighthouse/brand/share-franchise.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Lighthouse Child Development Center">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Franchise Territories · Lighthouse Child Development Center"><meta name="twitter:description" content="Explore 1,200 Lighthouse Child Development Center franchise territories across the U.S., with fees and market value by state and territory."><meta name="twitter:image" content="https://soulcause.com/lighthouse/brand/share-franchise.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE work: a franchise territory tool for owners and staff
+   IDEA a harbour chart: sea-blue ground, red-and-white lighthouse marks, beacon yellow for held territories
+   PICTURE the territory map itself, drawn from 40,845 ZIP points, with the drill-down panel beside it
+   COLOUR white ground, harbour blue #1D5C8A leads, lighthouse red #C8463B for City territories, beacon #E9A92A for held
+   TYPE Nunito 800/900 display + Nunito Sans text, Plex Mono for IDs and ZIPs
+   LAYOUT laptop: title and fee rule across the top, map left and panel right; phone: title, fee rule, map, panel */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0C1621);--card:light-dark(#FFFFFF,#132233);--ink:light-dark(#0E2236,#E8EFF6);--muted:light-dark(#4D6074,#9EB0C3);
+--line:light-dark(#D7E1EA,#26394D);--chip:light-dark(#EEF4F9,#1A2D41);--sea:light-dark(#E6EFF6,#0F1E2D);
+--blue:light-dark(#13689B,#8FC8EC);--red:light-dark(#D83935,#F48A85);--beacon:#E9A92A;
+--display:"Nunito","Trebuchet MS",system-ui,sans-serif;--body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);margin:0;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding-block:18px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end;border-bottom:4px solid var(--blue);padding-bottom:14px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{flex:none;width:52px;height:64px}
+.word{font:900 clamp(26px,3.4vw,42px)/1.02 var(--display);letter-spacing:-.02em;color:var(--blue)}
+.sub{font:600 15px/1.35 var(--body);color:var(--muted);margin-top:4px}
+.search{display:flex;gap:8px;align-items:center;width:min(420px,100%)}
+.search input{flex:1;font:16px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.search button,.btn{font:700 14px var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 13px;cursor:pointer;min-height:40px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--beacon);outline-offset:2px}
+.rule{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.rule div{background:var(--chip);border-radius:12px;padding:10px 14px}
+.rule b{display:block;font:900 clamp(20px,2.2vw,28px)/1.1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.rule span{font-size:13px;color:var(--muted)}
+.rule div:first-child{background:var(--blue)}.rule div:first-child b,.rule div:first-child span{color:var(--bg)}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 10px;font:700 15px var(--body)}
+.crumbs button{background:none;border:0;padding:2px 4px;font:inherit;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.crumbs span.sep{color:var(--muted)}
+.crumbs .here{color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px;align-items:start}
+.mapbox{background:var(--sea);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
+canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+.loading{display:grid;place-items:center;min-height:420px;font:700 16px var(--body);color:var(--muted);text-align:center;padding:20px}
+.tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;box-shadow:0 4px 14px rgba(14,34,54,.18);max-width:260px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+aside h2{font:900 23px/1.15 var(--display);margin:0 0 4px;color:var(--blue);text-wrap:balance}
+aside .lead{color:var(--muted);margin:0 0 14px}
+.fee{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--chip)}
+.fee b{font:900 34px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.fee span{font-size:13.5px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kpi{background:var(--chip);border-radius:10px;padding:8px 10px}
+.kpi b{display:block;font:900 19px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+.list{max-height:540px;overflow:auto;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 4px;color:var(--ink);font:15px var(--body);cursor:pointer}
+.row:hover{background:var(--chip)}
+.row .id{font:500 13px var(--mono);color:var(--muted)}
+.row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .ct{font:500 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font:700 11px/1.8 var(--body);letter-spacing:.04em;border-radius:5px;padding:0 7px;color:#fff;white-space:nowrap}
+.t0{background:#C8463B}.t1{background:#1D5C8A}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 14px}
+dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums}
+.zips{display:flex;flex-wrap:wrap;gap:4px;max-height:220px;overflow:auto;padding:8px;background:var(--chip);border-radius:10px}
+.zips span{font:500 13px var(--mono);background:var(--card);border-radius:4px;padding:1px 6px}
+.edit{display:grid;gap:8px;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px}
+.edit label{font-size:13px;color:var(--muted);display:grid;gap:3px}
+.edit select,.edit input{font:16px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+.saved{font:500 13px var(--mono);color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.legal{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+@media (max-width:980px){.layout{grid-template-columns:1fr}.list{max-height:none}}
+@media (max-width:720px){header{grid-template-columns:1fr}.rule{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sortbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.sortbar .btn{min-height:36px;padding:6px 11px;font-size:13px}
+.market{margin-top:28px}.market h2{font:900 clamp(24px,3vw,34px)/1.1 var(--display);color:var(--blue);margin:0 0 6px}.market .lead{color:var(--muted);max-width:80ch;margin:0 0 14px}
+.mtiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.mtiers div{background:var(--chip);border-radius:12px;padding:12px 14px}.mtiers div:first-child{background:var(--red)}.mtiers div:first-child b,.mtiers div:first-child span{color:#fff}.mtiers b{display:block;font:900 clamp(20px,2.2vw,28px)/1.1 var(--display);font-variant-numeric:tabular-nums}.mtiers span{font-size:13px;color:var(--muted)}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}.mt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.mt th,.mt td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.mt th{background:var(--chip);cursor:pointer;font-weight:700;position:sticky;top:0}.mt th[aria-sort=ascending]::after{content:' ▲'}.mt th[aria-sort=descending]::after{content:' ▼'}.mt .n{text-align:right}.mt tbody tr{cursor:pointer}.mt tbody tr:hover{background:var(--sea)}.mt tfoot td{font-weight:800;background:var(--chip)}
+@media(max-width:760px){.mtiers{grid-template-columns:1fr 1fr}}
+</style>
+<div class="wrap">
+<header>
+  <div class="brand"><a href="/lighthouse/#portal" style="display:block"><img src="/lighthouse/brand/full-color.webp" alt="Lighthouse Child Development Center" width="311" height="60" style="height:56px;width:auto;display:block"></a>
+    <div><div class="word">Franchise territories</div><div class="sub">1,200 territories across the 50 states and DC · <a href="/lighthouse/#portal" style="color:var(--blue);font-weight:700">Back to the Lighthouse dashboard</a></div></div>
+  </div>
+  <form class="search" id="sform" role="search"><input id="q" type="search" placeholder="ZIP, territory ID (AL-007), city or state" aria-label="Find a ZIP, territory, city or state"><button type="submit">Find</button></form>
+</header>
+<div class="rule" aria-label="Initial fee rule">
+  <div><b>$35,000</b><span>base fee, first 100,000 people</span></div>
+  <div><b>+$15,000</b><span>each further 25,000 people or part</span></div>
+  <div><b>$80K–$215K</b><span>range across all territories (cap at 400,000 people)</span></div>
+  <div><b>$153.1M</b><span>total, 1,200 territories, before discounts</span></div>
+</div>
+<nav class="crumbs" id="crumbs" aria-label="Location"></nav>
+<div class="layout">
+  <div>
+    <div class="mapbox" id="mapbox">
+      <div class="loading" id="loading">Loading 1,200 territories…</div>
+      <canvas id="cv" tabindex="0" hidden aria-label="Map. Click a state, then a territory. The panel lists the same items."></canvas>
+      <div class="tip" id="tip" hidden></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <p class="note">Territory shapes are drawn from the centre point of each ZIP code, so borders are close approximations; the ZIP list in each territory is the legal boundary. Population is the IRS estimate in the ZIP file. Status changes save for everyone with edit access to this page.</p>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</div>
+<section class="market" aria-labelledby="mk"><h2 id="mk">Market value by state</h2><p class="lead" id="mklead"></p><div class="mtiers" id="mtiers"></div><div class="tscroll"><table class="mt" id="mt"><thead><tr><th data-k="name">State</th><th data-k="terr" class="n">Territories</th><th data-k="city" class="n">City</th><th data-k="town" class="n">Town</th><th data-k="pop" class="n">Population</th><th data-k="val" class="n">Total fee value</th><th data-k="avg" class="n">Average fee</th><th data-k="share" class="n">Share of U.S.</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div><p class="note">Tap a column heading to sort. Tap a state to open it on the map. Values are initial franchise fees before any multi-territory discount.</p></section>
+<p class="legal">Territory availability and fees are shown for planning. A franchise is offered only through a Franchise Disclosure Document, in states where the franchisor is registered or exempt. The multi-territory discount is a proposal carried over from the source model and is not yet confirmed.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+async function loadData(){
+  const ld=document.getElementById('loading');
+  const r=await fetch('/lighthouse/franchise/territories.json'); if(!r.ok) throw new Error('HTTP '+r.status);
+  const rd=r.body&&r.body.getReader?r.body.getReader():null;
+  if(!rd) return r.json();
+  const parts=[]; let got=0;
+  for(;;){const {done,value}=await rd.read(); if(done) break; parts.push(value); got+=value.length; ld.textContent='Loading 1,200 territories… '+(got/1048576).toFixed(1)+' MB';}
+  const all=new Uint8Array(got); let o=0; for(const p of parts){all.set(p,o);o+=p.length;}
+  return JSON.parse(new TextDecoder().decode(all));
+}
+function boot(DATA){
+document.getElementById('loading').hidden=true; document.getElementById('cv').hidden=false;
+
+const TIERS = ['City', 'Town'];
+const SHADES = [['#D83935', '#E8665F', '#B0221F', '#F09A94'], ['#13689B', '#3F8CC0', '#0D4A70', '#6FA9D3']];
+const HELD = '#E9A92A', SOLD = '#8D97A8';
+const STATUS = ['Available', 'Reserved', 'Under offer', 'Sold', 'Bought back'];
+const fmt = d3.format(','), money = v => '$' + fmt(v), mm = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : '$' + Math.round(v / 1e3) + 'K';
+let sortBy = 'value';
+const T = DATA.T.map((r, i) => ({ i, id: r[0], st: r[0].slice(0, 2), name: r[1], tier: r[2], pop: r[3], dens: r[4], nz: r[5], counties: r[6], fee: r[7], zips: [] }));
+const Z = DATA.Z, N = Z.t.length;
+const zipAt = i => Z.z.substr(i * 5, 5);
+const zst = new Array(N);
+for (let i = 0; i < N; i++) { const t = T[Z.t[i]]; zst[i] = t.st; t.zips.push(i); }
+const ST = {}; for (const s in DATA.S) ST[s] = { s, name: DATA.S[s][0], terr: [], pop: 0 };
+T.forEach(t => { ST[t.st].terr.push(t); ST[t.st].pop += t.pop; });
+let status = {}; let db = null;
+let view = { level: 'us', st: null, tid: null };
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), tip = document.getElementById('tip');
+let geo = null; // current view geometry
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function statusOf(t) { return (status[t.id] || {}).status || 'Available'; }
+
+function buildGeo(idx, W, H) {
+  const pts = idx.map(i => [Z.lo[i] / 100, Z.la[i] / 100]);
+  const proj = d3.geoAlbersUsa().fitExtent([[12, 12], [W - 12, H - 12]], { type: 'MultiPoint', coordinates: pts });
+  const xy = [], keep = [];
+  idx.forEach((zi, k) => { const p = proj(pts[k]); if (p) { xy.push(p); keep.push(zi); } });
+  const del = d3.Delaunay.from(xy);
+  const vor = del.voronoi([-50, -50, W + 50, H + 50]);
+  const ppm = Math.abs(proj([-86.8, 33.5])[1] - proj([-86.8, 34.5])[1]) / 69; // pixels per mile near Birmingham
+  const cap = Math.max(2.5, Math.min(60, 28 * (ppm || 0.05)));
+  return { proj, xy, keep, del, vor, cap, W, H };
+}
+function shadeMap(g) { // give neighbouring territories different shades
+  const adj = new Map(); const { del, keep } = g; const { halfedges, triangles } = del;
+  for (let e = 0; e < halfedges.length; e++) { const o = halfedges[e]; if (o < e) continue;
+    const a = keep[triangles[e]], b = keep[triangles[e % 3 === 2 ? e - 2 : e + 1]]; const ta = Z.t[a], tb = Z.t[b];
+    if (ta !== tb) { if (!adj.has(ta)) adj.set(ta, new Set()); if (!adj.has(tb)) adj.set(tb, new Set()); adj.get(ta).add(tb); adj.get(tb).add(ta); } }
+  const shade = new Map(); const ids = [...new Set(keep.map(i => Z.t[i]))].sort((a, b) => (adj.get(b) || new Set()).size - (adj.get(a) || new Set()).size);
+  ids.forEach(t => { const used = new Set([...(adj.get(t) || [])].map(n => shade.get(n)).filter(v => v !== undefined)); let s = 0; while (used.has(s) && s < 3) s++; shade.set(t, s); });
+  return shade;
+}
+function colorFor(zi, g) {
+  const t = T[Z.t[zi]], s = statusOf(t);
+  if (s === 'Sold') return SOLD;
+  if (s === 'Reserved' || s === 'Under offer') return HELD;
+  return SHADES[t.tier][view.level === 'us' ? 0 : (g.shade.get(t.i) || 0)];
+}
+function draw() {
+  const box = cv.parentElement.getBoundingClientRect();
+  const W = Math.round(box.width), H = Math.round(Math.max(320, Math.min(W * 0.62, 760)));
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
+  const idx = view.level === 'us' ? d3.range(N) : ST[view.st].terr.flatMap(t => t.zips);
+  geo = buildGeo(idx, W, H);
+  if (view.level !== 'us') geo.shade = shadeMap(geo);
+  const { xy, keep, vor, del, cap } = geo;
+  const off = document.createElement('canvas'); off.width = W * dpr; off.height = H * dpr; const o = off.getContext('2d'); o.scale(dpr, dpr);
+  const sel = view.tid != null ? view.tid : null;
+  for (let k = 0; k < keep.length; k++) {
+    const zi = keep[k]; o.beginPath(); vor.renderCell(k, o);
+    o.fillStyle = colorFor(zi, geo); o.fill();
+    o.strokeStyle = o.fillStyle; o.lineWidth = 0.6; o.stroke();
+  }
+  if (sel != null) { // fade everything, then repaint the chosen territory on top
+    o.fillStyle = css('--paper'); o.globalAlpha = 0.62; o.fillRect(0, 0, W, H); o.globalAlpha = 1;
+    for (let k = 0; k < keep.length; k++) { const zi = keep[k]; if (Z.t[zi] !== sel) continue;
+      o.beginPath(); vor.renderCell(k, o); o.fillStyle = colorFor(zi, geo); o.fill(); o.strokeStyle = o.fillStyle; o.lineWidth = 0.6; o.stroke(); }
+  }
+  // borders between territories (state view) or states (US view)
+  const { halfedges, triangles, } = del; const circ = vor.circumcenters;
+  const border = (e) => { const t1 = Math.floor(e / 3), t2 = Math.floor(halfedges[e] / 3); return [circ[2 * t1], circ[2 * t1 + 1], circ[2 * t2], circ[2 * t2 + 1]]; };
+  o.lineCap = 'round';
+  for (let e = 0; e < halfedges.length; e++) { const h = halfedges[e]; if (h < e) continue;
+    const a = triangles[e], b = triangles[e % 3 === 2 ? e - 2 : e + 1]; const za = keep[a], zb = keep[b];
+    const dx = xy[a][0] - xy[b][0], dy = xy[a][1] - xy[b][1]; if (dx * dx + dy * dy > 4 * cap * cap) continue;
+    let diff, strong = false;
+    if (view.level === 'us') diff = zst[za] !== zst[zb]; else { diff = Z.t[za] !== Z.t[zb]; strong = sel != null && (Z.t[za] === sel || Z.t[zb] === sel); }
+    if (!diff) continue;
+    const s = border(e); o.beginPath(); o.moveTo(s[0], s[1]); o.lineTo(s[2], s[3]);
+    o.strokeStyle = strong ? css('--ink') : 'rgba(255,255,255,.95)'; o.lineWidth = strong ? 2.6 : (view.level === 'us' ? 1.1 : 1.4); o.stroke();
+  }
+  // clip everything to land: circles of radius cap around each ZIP
+  const m = document.createElement('canvas'); m.width = off.width; m.height = off.height; const mc = m.getContext('2d'); mc.scale(dpr, dpr);
+  mc.beginPath(); for (const p of xy) { mc.moveTo(p[0] + cap, p[1]); mc.arc(p[0], p[1], cap, 0, 2 * Math.PI); } mc.fillStyle = '#000'; mc.fill();
+  o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'destination-in'; o.drawImage(m, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(off, 0, 0);
+  ctx.scale(dpr, dpr);
+  // labels
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (view.level === 'us') {
+    ctx.font = '600 11px "Public Sans", system-ui, sans-serif';
+    Object.values(ST).forEach(s => { const c = centroid(s.terr.flatMap(t => t.zips)); if (!c) return; label(s.s, c, 11); });
+  } else {
+    const terrs = ST[view.st].terr; const area = W * H / terrs.length;
+    if (area > 2600) { ctx.font = '600 11px "IBM Plex Mono", monospace';
+      terrs.forEach(t => { const c = centroid(t.zips); if (c) label(t.id.slice(3), c, 11); }); }
+  }
+}
+function centroid(zs) { let x = 0, y = 0, w = 0; const p = geo.proj; for (const i of zs) { const q = p([Z.lo[i] / 100, Z.la[i] / 100]); if (!q) continue; const ww = Math.max(1, Z.p[i]); x += q[0] * ww; y += q[1] * ww; w += ww; } return w ? [x / w, y / w] : null; }
+function label(txt, c, size) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(15,27,51,.55)'; ctx.strokeText(txt, c[0], c[1]); ctx.fillStyle = '#fff'; ctx.fillText(txt, c[0], c[1]); }
+function hit(ev) {
+  const r = cv.getBoundingClientRect(); const x = ev.clientX - r.left, y = ev.clientY - r.top;
+  if (!geo) return null; const k = geo.del.find(x, y); if (k < 0) return null;
+  const p = geo.xy[k]; if ((p[0] - x) ** 2 + (p[1] - y) ** 2 > geo.cap * geo.cap * 1.2) return null;
+  return { zi: geo.keep[k], x, y };
+}
+cv.addEventListener('mousemove', ev => {
+  const h = hit(ev); if (!h) { tip.hidden = true; return; }
+  const t = T[Z.t[h.zi]]; const s = ST[t.st];
+  tip.innerHTML = '';
+  const b = document.createElement('b');
+  if (view.level === 'us') { b.textContent = s.name; tip.append(b, document.createElement('br'), s.terr.length + ' territories · from ' + money(d3.min(s.terr, t => t.fee))); }
+  else { b.textContent = t.id + ' · ' + TIERS[t.tier]; tip.append(b, document.createElement('br'), t.name + ' · ' + money(t.fee) + ' · ' + statusOf(t), document.createElement('br'), 'ZIP ' + zipAt(h.zi) + ' ' + Z.c[h.zi]); }
+  tip.hidden = false; const bx = cv.getBoundingClientRect();
+  tip.style.left = Math.min(h.x + 14, bx.width - 270) + 'px'; tip.style.top = Math.max(4, h.y - 10) + 'px';
+});
+cv.addEventListener('mouseleave', () => tip.hidden = true);
+cv.addEventListener('click', ev => { const h = hit(ev); if (!h) return; const t = T[Z.t[h.zi]];
+  if (view.level === 'us') go({ level: 'state', st: t.st, tid: null }); else go({ level: 'terr', st: t.st, tid: t.i }); });
+function go(v) { view = v; tip.hidden = true; try { history.replaceState(null, '', '#' + (v.level === 'us' ? 'USA' : v.level === 'state' ? v.st : T[v.tid].id)); } catch (e) {} render(); }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function crumbs() {
+  const c = document.getElementById('crumbs'); c.innerHTML = '';
+  const add = (txt, fn) => { if (c.childNodes.length) c.append(el('span', 'sep', '›')); if (fn) { const b = el('button', null, txt); b.type = 'button'; b.onclick = fn; c.append(b); } else c.append(el('span', 'here', txt)); };
+  add('United States', view.level === 'us' ? null : () => go({ level: 'us' }));
+  if (view.level !== 'us') add(ST[view.st].name, view.level === 'state' ? null : () => go({ level: 'state', st: view.st, tid: null }));
+  if (view.level === 'terr') add(T[view.tid].id);
+}
+function kpis(items) { const k = el('div', 'kpis'); items.forEach(([v, l]) => { const d = el('div', 'kpi'); d.append(el('b', null, v), el('span', null, l)); k.append(d); }); return k; }
+function tierCounts(ts) { const c = [0, 0]; ts.forEach(t => c[t.tier]++); return c; }
+function panel() {
+  const p = document.getElementById('panel'); p.innerHTML = '';
+  if (view.level === 'us') {
+    const sold = T.filter(t => statusOf(t) === 'Sold').length, c = tierCounts(T);
+    p.append(el('h2', null, 'United States'), el('p', 'lead', 'Click a state on the map, or pick one below, to see its territories.'));
+    p.append(kpis([[fmt(T.length), 'territories'], [fmt(sold), 'sold'], [fmt(T.length - sold), 'not sold'], [c[0], 'City'], [c[1], 'Town'], ['$' + (d3.sum(T, t => t.fee) / 1e6).toFixed(1) + 'M', 'fee value']]));
+    const sortBar = el('div', 'sortbar'); [['name', 'A–Z'], ['value', 'Highest value'], ['terr', 'Most territories']].forEach(([k, l]) => { const b = el('button', 'btn' + (sortBy === k ? ' primary' : ''), l); b.type = 'button'; b.onclick = () => { sortBy = k; panel(); }; sortBar.append(b); }); p.append(sortBar);
+    const list = el('div', 'list');
+    const sv = s => d3.sum(s.terr, t => t.fee);
+    Object.values(ST).sort((a, b) => sortBy === 'value' ? sv(b) - sv(a) : sortBy === 'terr' ? b.terr.length - a.terr.length : a.name.localeCompare(b.name)).forEach(s => {
+      const r = el('button', 'row'); r.type = 'button'; r.onclick = () => go({ level: 'state', st: s.s, tid: null });
+      const sw = el('span', 'id', s.s); const nm = el('span', 'nm', s.name); const ct = el('span', 'ct', s.terr.length + ' · ' + mm(sv(s)));
+      r.append(sw, nm, ct); list.append(r); });
+    p.append(list);
+  } else if (view.level === 'state') {
+    const s = ST[view.st], c = tierCounts(s.terr), sold = s.terr.filter(t => statusOf(t) === 'Sold').length;
+    p.append(el('h2', null, s.name), el('p', 'lead', fmt(s.pop) + ' people · fees from ' + money(d3.min(s.terr, t => t.fee)) + ' to ' + money(d3.max(s.terr, t => t.fee))));
+    p.append(kpis([[s.terr.length, 'territories'], [sold, 'sold'], ['$' + (d3.sum(s.terr, t => t.fee) / 1e6).toFixed(1) + 'M', 'fee value'], [c[0], 'City'], [c[1], 'Town'], [money(Math.round(d3.mean(s.terr, t => t.fee))), 'average fee']]));
+    const list = el('div', 'list');
+    s.terr.forEach(t => { const r = el('button', 'row'); r.type = 'button'; r.onclick = () => go({ level: 'terr', st: t.st, tid: t.i });
+      const pill = el('span', 'pill t' + t.tier, TIERS[t.tier]); const nm = el('span', 'nm', t.id + '  ' + t.name); const ct = el('span', 'ct', statusOf(t) === 'Available' ? money(t.fee) : statusOf(t));
+      r.append(pill, nm, ct); list.append(r); });
+    p.append(list);
+  } else {
+    const t = T[view.tid];
+    p.append(el('h2', null, t.id + ' · ' + t.name));
+    const lead = el('p', 'lead'); lead.append(el('span', 'pill t' + t.tier, TIERS[t.tier] + ' territory'), document.createTextNode('  ' + ST[t.st].name)); p.append(lead);
+    const big = el('div', 'fee'); big.append(el('b', null, money(t.fee)), el('span', null, 'initial fee · ' + feeWork(t.pop))); p.append(big);
+    const dl = el('dl');
+    [['Bought with others', 'Proposed: 10% off for 2, 15% for 3–4, 20% for 5–10 (to confirm)'], ['Population', fmt(t.pop)], ['Density', fmt(t.dens) + ' people per sq mi (weighted)'], ['ZIP codes', fmt(t.nz)], ['Counties', t.counties]].forEach(([a, b]) => dl.append(el('dt', null, a), el('dd', null, b)));
+    p.append(dl);
+    const ed = el('div', 'edit'); const cur = status[t.id] || {};
+    const l1 = el('label', null, 'Status'); const sel = el('select'); sel.id = 'st-' + t.id; STATUS.forEach(s => { const o = el('option', null, s); o.selected = s === (cur.status || 'Available'); sel.append(o); }); l1.append(sel);
+    const l2 = el('label', null, 'Franchisee'); const fr = el('input'); fr.id = 'fr-' + t.id; fr.value = cur.franchisee || ''; fr.placeholder = 'Company name'; l2.append(fr);
+    const l3 = el('label', null, 'Agreement or reservation date'); const dt = el('input'); dt.type = 'date'; dt.id = 'dt-' + t.id; dt.value = cur.date || ''; l3.append(dt);
+    const sv = el('button', 'btn primary', 'Save status'); sv.type = 'button'; const msg = el('span', 'saved', db ? 'Saves for everyone with access' : 'Saves in this browser only');
+    sv.onclick = async () => { const rec = { status: sel.value, franchisee: fr.value.trim(), date: dt.value }; status[t.id] = rec; persist();
+      if (db) { try { await db.collection('territories').doc(t.id).set(rec); msg.textContent = 'Saved'; } catch (e) { msg.textContent = 'Could not save to the shared map; kept in this browser'; } } else msg.textContent = 'Saved in this browser';
+      render(); };
+    ed.append(l1, l2, l3, sv, msg); p.append(ed);
+    const zh = el('div'); zh.style.display = 'flex'; zh.style.justifyContent = 'space-between'; zh.style.alignItems = 'center'; zh.style.marginBottom = '6px';
+    zh.append(el('b', null, t.nz + ' ZIP codes (the legal boundary)'));
+    const cp = el('button', 'btn', 'Copy ZIP list'); cp.type = 'button';
+    const list = t.zips.map(zipAt).join(', ');
+    cp.onclick = () => { const ok = () => { cp.textContent = 'Copied'; setTimeout(() => cp.textContent = 'Copy ZIP list', 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(list).then(ok, () => {}); };
+    zh.append(cp); p.append(zh);
+    const zz = el('div', 'zips'); t.zips.forEach(i => { const s = el('span', null, zipAt(i)); s.title = Z.c[i] + ' · ' + fmt(Z.p[i]) + ' people'; zz.append(s); }); p.append(zz);
+  }
+}
+function feeWork(p) { const q = Math.min(p, 400000), n = Math.max(0, Math.ceil((q - 100000) / 25000)); return n ? '$35,000 + ' + n + ' × $15,000' + (p > 400000 ? ' (capped at 400,000 people)' : '') : '$35,000 base'; }
+function legend() {
+  const lg = document.getElementById('legend'); lg.innerHTML = '';
+  const item = (c, t) => { const s = el('span'); const i = el('i'); i.style.background = c; s.append(i, document.createTextNode(t)); lg.append(s); };
+  item(SHADES[0][0], 'City territory (dense, about 340,000 people)'); item(SHADES[1][0], 'Town territory (about 200,000 people)');
+  item(HELD, 'Reserved / under offer'); item(SOLD, 'Sold');
+
+}
+function market() {
+  const tot = d3.sum(T, t => t.fee), pop = d3.sum(T, t => t.pop);
+  const cityT = T.filter(t => t.tier === 0), townT = T.filter(t => t.tier === 1);
+  document.getElementById('mklead').textContent = 'The whole U.S. map is ' + money(tot) + ' in initial fees across ' + fmt(T.length) + ' territories covering ' + fmt(pop) + ' people. The average territory is ' + money(Math.round(tot / T.length)) + '.';
+  const mt = document.getElementById('mtiers'); mt.innerHTML = '';
+  [['United States', tot, T.length], ['City territories', d3.sum(cityT, t => t.fee), cityT.length], ['Town territories', d3.sum(townT, t => t.fee), townT.length], ['Sold so far', d3.sum(T.filter(t => statusOf(t) === 'Sold'), t => t.fee), T.filter(t => statusOf(t) === 'Sold').length]].forEach(([l, v, n]) => { const d = el('div'); d.append(el('b', null, money(v)), el('span', null, l + ' · ' + fmt(n) + ' territories')); mt.append(d); });
+  const rows = Object.values(ST).map(s => { const v = d3.sum(s.terr, t => t.fee); return { s: s.s, name: s.name, terr: s.terr.length, city: s.terr.filter(t => t.tier === 0).length, town: s.terr.filter(t => t.tier === 1).length, pop: s.pop, val: v, avg: Math.round(v / s.terr.length), share: v / tot }; });
+  const k = mkSort.k, dir = mkSort.d; rows.sort((a, b) => (typeof a[k] === 'string' ? a[k].localeCompare(b[k]) : a[k] - b[k]) * dir);
+  const tb = document.querySelector('#mt tbody'); tb.innerHTML = '';
+  rows.forEach(r => { const tr = el('tr'); tr.tabIndex = 0; tr.onclick = tr.onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter') return; go({ level: 'state', st: r.s, tid: null }); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    [r.name, fmt(r.terr), fmt(r.city), fmt(r.town), fmt(r.pop), money(r.val), money(r.avg), (r.share * 100).toFixed(1) + '%'].forEach((v, i) => tr.append(el('td', i ? 'n' : null, v))); tb.append(tr); });
+  const tf = document.querySelector('#mt tfoot'); tf.innerHTML = ''; const fr = el('tr');
+  ['United States', fmt(T.length), fmt(cityT.length), fmt(townT.length), fmt(pop), money(tot), money(Math.round(tot / T.length)), '100%'].forEach((v, i) => fr.append(el('td', i ? 'n' : null, v))); tf.append(fr);
+  document.querySelectorAll('#mt th').forEach(th => { th.setAttribute('aria-sort', th.dataset.k === k ? (dir > 0 ? 'ascending' : 'descending') : 'none'); th.onclick = () => { mkSort = { k: th.dataset.k, d: mkSort.k === th.dataset.k ? -mkSort.d : (th.dataset.k === 'name' ? 1 : -1) }; market(); }; });
+}
+let mkSort = { k: 'val', d: -1 };
+function render() { crumbs(); panel(); legend(); draw(); market(); }
+function persist() { try { localStorage.setItem('lh-map-status', JSON.stringify(status)); } catch (e) {} }
+document.getElementById('sform').addEventListener('submit', ev => { ev.preventDefault();
+  const q = document.getElementById('q').value.trim(); if (!q) return; const Q = q.toUpperCase();
+  const t = T.find(t => t.id === Q); if (t) return go({ level: 'terr', st: t.st, tid: t.i });
+  if (/^\d{5}$/.test(q)) { const k = Z.z.indexOf(q); for (let i = k; i >= 0; i = Z.z.indexOf(q, i + 1)) if (i % 5 === 0) { const tt = T[Z.t[i / 5]]; return go({ level: 'terr', st: tt.st, tid: tt.i }); } }
+  if (ST[Q]) return go({ level: 'state', st: Q, tid: null });
+  const s = Object.values(ST).find(s => s.name.toUpperCase() === Q); if (s) return go({ level: 'state', st: s.s, tid: null });
+  const ci = Z.c.findIndex(c => c.toUpperCase() === Q); if (ci >= 0) { const tt = T[Z.t[ci]]; return go({ level: 'terr', st: tt.st, tid: tt.i }); }
+  document.getElementById('q').value = ''; document.getElementById('q').placeholder = 'No match for "' + q + '"';
+});
+try { status = JSON.parse(localStorage.getItem('lh-map-status') || '{}') || {}; } catch (e) { status = {}; }
+(function initHash() { const h = (location.hash || '').slice(1).toUpperCase(); const t = T.find(t => t.id === h); if (t) view = { level: 'terr', st: t.st, tid: t.i }; else if (ST[h]) view = { level: 'state', st: h, tid: null }; })();
+render();
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+(async () => { try {
+  if (!window.claude || !window.claude.use) return; const d = await window.claude.use('db'); if (!d) return; db = d;
+  db.collection('territories').onSnapshot(snap => { snap.docs.forEach(doc => { if (doc.exists) status[doc.id] = Object.assign({}, doc.data()); }); persist(); render(); }, () => {});
+  render();
+} catch (e) {} })();
+
+}
+loadData().then(boot).catch(e=>{document.getElementById('loading').textContent='The territory data could not load. Reload the page to try again.';});
+}
+</script>
