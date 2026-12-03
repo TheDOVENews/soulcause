@@ -48,6 +48,19 @@
           "value": "no-cache"
         }
       ]
+    },
+    {
+      "source": "/lighthouse/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -92,5 +105,17 @@
     "api/voice.mjs": {
       "maxDuration": 30
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "lighthouse.soulcause.com"
+        }
+      ],
+      "destination": "/lighthouse/:path*"
+    }
+  ]
 }
