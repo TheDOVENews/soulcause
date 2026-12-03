@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighthouse Child Development</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Lighthouse Child Development Center in Bessemer, AL: faith-based, fully inclusive care for infants through Pre-K4 since 2014.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lighthouse Child Development Center"><meta property="og:description" content="A love of learning starts here. Faith-based, fully inclusive care in Bessemer, AL since 2014.">
+<meta property="og:url" content="https://lighthouse.soulcause.com/"><meta property="og:image" content="https://lighthouse.soulcause.com/brand/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/icon-color.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Permanent+Marker&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, bright, trustworthy; a Christian family center that also runs a serious, secure operation.
+   IDEA: the lighthouse itself: its beam sweeps between pages, guiding families safely from one room to the next.
+   PICTURE: a layered coastal scene, striped tower on the rocks, beam turning over a teal bay.
+   COLOUR and TYPE: sea teal leads, lighthouse red supports, lamp yellow accents. Fredoka titles, Nunito body.
+   LAYOUT: full-bleed bands; site pages up top, the portal is a working app with role switch and tabs. */
+:root{color-scheme:light dark;--bg:light-dark(#f3fafa,#0b1a1f);--card:light-dark(#ffffff,#12272d);--ink:light-dark(#10232a,#eef6f7);--mute:light-dark(#3d555c,#b9cdd1);--line:light-dark(#cfe3e5,#24434a);--sea:#13689b;--seaD:#0d4a70;--red:#d83935;--sky:#5bbce4;--sun:#f5e04a;--good:light-dark(#d6f2df,#173d26);--warn:light-dark(#fff0c2,#463a10);--bad:light-dark(#ffdcd9,#4a1c1c);--info:light-dark(#dbeefc,#16324a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Gochi Hand',Fredoka,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .5em;letter-spacing:.01em}
+h1{font-family:'Permanent Marker','Gochi Hand',sans-serif;filter:url(#crayon)}
+.scrib{display:block;width:min(280px,70%);height:18px;margin-top:4px;overflow:visible}.scrib path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:url(#crayon)}.page.on .scrib path{animation:draw .9s .35s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hand{border-radius:255px 18px 225px 18px/18px 225px 18px 255px!important}
+#doodles{position:absolute;inset:0 0 auto 0;height:0;z-index:15;pointer-events:none}#doodles svg{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;overflow:visible;animation:fade 2.2s ease-in forwards}#doodles path{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .55s ease-out forwards;filter:url(#crayon)}
+@keyframes fade{0%,60%{opacity:1}100%{opacity:0;transform:translateY(-14px) rotate(8deg)}}
+.tip{font:22px 'Gochi Hand',cursive;color:var(--red);margin:-12px 0 20px}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px;margin-top:1.4em}
+a{color:inherit}.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font:800 16px Nunito,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}.btn.sm{min-height:36px;padding:0 14px;font-size:14px}.btn.sun{background:var(--sun);color:#10232a}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.page{display:none}.page.on{display:block;animation:rise .5s ease both}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 120 230"><rect x="56" y="33" width="8" height="9" fill="#10232a"/><path d="M30 66 L60 40 L90 66Z" fill="#10232a"/><rect x="28" y="63" width="64" height="5" fill="#10232a"/><path d="M42 68 H78 L82 120 H38Z" fill="#fff" stroke="#10232a" stroke-width="2"/><rect x="56" y="72" width="8" height="46" fill="#f0e44c"/><rect x="42" y="84" width="36" height="9" fill="#f0e44c"/><rect x="24" y="120" width="72" height="12" fill="#3d3d3d"/><path d="M36 132 H84 L88 166 H32Z" fill="#10232a"/><rect x="27" y="164" width="66" height="4" fill="#3d3d3d"/><path d="M32 168 H88 L91 196 H29Z" fill="#fff" stroke="#10232a" stroke-width="1.5"/><path d="M29 196 H91 L94 226 H26Z" fill="#10232a"/></symbol><filter id="crayon" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.5" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+<div id="doodles" aria-hidden="true"></div>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#fff;color:#10232a;border-bottom:4px solid var(--sky)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.brand{display:flex;align-items:center;flex:none}.brand img{display:block;height:52px;width:auto}@media(max-width:520px){.brand img{height:36px}}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}.nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px}
+.nav a{color:#10232a}.nav a[aria-current=page]{background:var(--red);color:#fff}.nav a:hover{background:#eaf6fc}.nav a[aria-current=page]:hover{background:var(--red)}
+.nav .portal,.nav .portal:hover{background:var(--sun);color:#10232a}
+#menuBtn{display:none;margin-left:auto;background:none;border:2px solid #10232a;color:#10232a;border-radius:10px;min-height:44px;padding:0 14px;font:800 15px Nunito}
+#cartBtn{white-space:nowrap;flex:none;background:var(--red);color:#fff;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:800 14px Nunito;cursor:pointer}
+@media(max-width:1120px){#menuBtn{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:4px solid var(--sky);box-shadow:0 10px 20px rgba(0,0,0,.12);flex-direction:column;padding:10px 16px 16px}.nav.open{display:flex}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><img src="brand/full-color.webp" alt="Lighthouse Child Development Center" width="623" height="120"></a>
+  <button id="menuBtn" aria-controls="menu">Menu</button>
+  <nav class="nav" id="menu" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#enroll">Enroll</a><a href="#shop">Shop</a><a href="#partners">Partners</a><a href="#careers">Careers</a><a class="portal" href="#portal">Family &amp; staff portal</a></nav>
+  <button id="cartBtn" aria-controls="cart">Cart <span id="cartN">0</span></button>
+</div></header>
+
+<!-- rotating lighthouse beam transition -->
+<style>
+#beacon{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#13689b,#0a3550 70%);opacity:0;pointer-events:none;transition:opacity .38s ease;overflow:hidden}
+#beacon.on{opacity:1;pointer-events:auto}
+#beacon .tower{position:relative;width:min(34vw,170px);margin-top:6vh}
+#beacon .sweep{position:absolute;left:50%;top:40%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:conic-gradient(from 0deg,transparent 0 318deg,rgba(245,224,74,0) 318deg,rgba(245,224,74,.75) 350deg,rgba(250,240,150,.95) 357deg,transparent 360deg);border-radius:50%}
+#beacon.on .sweep{animation:spin 1.15s cubic-bezier(.45,.05,.3,1) both}
+#beacon svg{position:relative;display:block;width:100%;height:auto}
+#beacon .bword{position:absolute;bottom:12vh;left:50%;transform:translateX(-50%);width:min(70vw,320px);height:auto}
+@keyframes spin{from{transform:rotate(-40deg)}to{transform:rotate(320deg)}}
+</style>
+<div id="beacon" aria-hidden="true"><div class="tower"><div class="sweep"></div>
+<svg viewBox="0 0 120 230"><use href="#mark"/></svg></div>
+<img class="bword" src="brand/word-white.webp" alt="" width="525" height="120"></div>
+
+<main>
+<!-- HOME -->
+<style>
+.hero{background:linear-gradient(180deg,#c9e9f7 0,#e7f6f7 60%,var(--bg) 100%);color:#10232a;padding-bottom:0}
+:root[data-theme=dark] .hero{background:linear-gradient(180deg,#0b2a40,#0b1a1f)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(180deg,#0b2a40,#0b1a1f);color:#eef6f7}}
+:root[data-theme=dark] .hero{color:#eef6f7}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:end}
+.hero p.lead{font-size:20px;max-width:34ch}.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}.facts button{display:inline-flex;align-items:center;gap:8px;min-height:40px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;font:800 14px Nunito,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s}.facts button::after{content:'+';display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:17px;line-height:1}.facts button:hover{border-color:var(--red);transform:translateY(-2px)}
+.factm h4{font:400 30px 'Gochi Hand',cursive;color:var(--red);margin:0 0 6px}.factm ul{padding-left:20px;margin:8px 0 14px}.factm li{margin:4px 0}.factm .row{gap:10px}
+.scene svg{display:block;width:100%;height:auto}
+.beam{transform-box:view-box;transform-origin:430px 148px;animation:sweep 7s linear infinite}@keyframes sweep{to{transform:rotate(360deg)}}
+.waves{animation:bob 6s ease-in-out infinite alternate}@keyframes bob{to{transform:translateX(-30px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{order:-1}}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.pillars article{background:var(--card);border-radius:22px;padding:24px;border:2px solid var(--line)}
+.pillars b{font:700 30px Fredoka;color:var(--red)}.pillars article:nth-child(2) b{color:var(--sea)}.pillars article:nth-child(3) b{color:#b07800}
+:root[data-theme=dark] .pillars article:nth-child(2) b,:root[data-theme=dark] .pillars article:nth-child(3) b{color:var(--sun)}
+.portalband{background:var(--seaD);color:#fff}.portalband .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.portalband h2{grid-column:1/-1}
+.portalband div{background:rgba(255,255,255,.08);border-radius:18px;padding:18px}.portalband strong{display:block;font:600 19px Fredoka;color:var(--sun)}
+.quotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.quotes article{background:var(--card);border-left:6px solid var(--red);border-radius:14px;padding:18px}.quotes b{display:block;margin-top:8px}
+@media(max-width:860px){.pillars,.portalband .wrap,.quotes{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pillars,.portalband .wrap,.quotes{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-home">
+  <div class="band hero"><div class="wrap">
+    <div><h1>A love of learning starts here</h1>
+      <p class="lead">A faith-based, fully inclusive child development center in Bessemer, caring for infants through Pre-K4 since October 2014.</p>
+      <div class="ctas"><a class="btn" href="#enroll">Schedule a tour</a><a class="btn ghost" href="#programs">See our programs</a></div>
+      <ul class="facts"><li><button data-fact="dhr">Licensed by Alabama DHR</button></li><li><button data-fact="abeka">Abeka curriculum</button></li><li><button data-fact="award">Best child care in Bessemer · Quality Business Awards 2024</button></li><li><button data-fact="reviews">5★ on Google</button></li></ul><p class="tip">Tap a bubble to learn more, or tap anywhere to doodle with a crayon!</p></div>
+    <div class="scene"><svg viewBox="0 0 600 460" role="img" aria-label="Red and white lighthouse on the rocks with its beam turning over the bay">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8f1"/><stop offset="1" stop-color="#e9f8f8"/></linearGradient><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#f5e04a" stop-opacity=".9"/><stop offset="1" stop-color="#f5e04a" stop-opacity="0"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8fc4"/><stop offset="1" stop-color="#0d4a70"/></linearGradient></defs>
+      <rect width="600" height="460" rx="28" fill="url(#sky)"/>
+      <circle cx="110" cy="90" r="38" fill="#ffd45e"/><g fill="#fff" opacity=".9"><ellipse cx="200" cy="70" rx="46" ry="14"/><ellipse cx="240" cy="62" rx="30" ry="14"/><ellipse cx="520" cy="96" rx="40" ry="12"/></g>
+      <g class="beam"><path d="M430 148 L760 96 L760 200Z" fill="url(#bm)"/><path d="M430 148 L100 96 L100 200Z" fill="url(#bm)" opacity=".5"/></g>
+      <rect y="300" width="600" height="160" fill="url(#sea)"/>
+      <g class="waves" fill="#fff" opacity=".28"><path d="M0 330 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 v6 H0Z"/><path d="M-20 380 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 v6 H-20Z"/></g>
+      <path d="M300 460 Q330 330 400 318 Q470 300 520 330 Q580 360 600 400 V460Z" fill="#3a4a4f"/><path d="M340 460 Q360 360 420 345 Q480 336 540 370 L600 430 V460Z" fill="#26353a"/>
+      <use href="#mark" x="340" y="10" width="180" height="345"/>
+      <g fill="#fff"><path d="M150 360 h70 l-12 18 h-46Z"/><path d="M183 360 V318 l26 36Z"/></g><rect x="148" y="376" width="72" height="4" fill="#0d4a70" opacity=".5"/>
+    </svg></div>
+  </div></div>
+  <div class="band"><div class="wrap"><h2>Learn. Play. Grow.</h2><div class="pillars">
+    <article><b>Learn</b><p>The Abeka curriculum, taught in a way that exceeds the Alabama Standards for Early Learning and Development.</p></article>
+    <article><b>Play</b><p>Children learn through play: bright classrooms, learning centers, and fenced outdoor areas built for motor-skill growth.</p></article>
+    <article><b>Grow</b><p>Emotional, social, intellectual and physical growth through discovery, with Christian values and individual attention.</p></article></div></div></div>
+  <div class="band portalband"><div class="wrap"><h2>Families, teachers and owners, always connected</h2>
+    <div><strong>Check-in & daily reports</strong>Arrival times, meals, naps and milestones in real time.</div>
+    <div><strong>Private class feed</strong>Photos shared only with signed consent; children without it are blurred automatically.</div>
+    <div><strong>Pay & shop</strong>Tuition, autopay and shop orders through Speyro.SCHOOL, on one family account.</div>
+    <div><strong>COR + WisePIRIT</strong>Compliance, operations and reporting with an assistant that answers from live data.</div></div></div>
+  <div class="band"><div class="wrap"><h2>What families say</h2><p style="color:var(--mute);margin-top:-8px">Summarized from parent reviews on our current site.</p><div class="quotes">
+    <article>A first-time parent found the center a true blessing, with a family atmosphere and Christian values.<b>April G.</b></article>
+    <article>Her child adjusted quickly, and staff gave real individual attention.<b>Lacie T.</b></article>
+    <article>A beautiful facility, and a director who is loving and caring.<b>Jacqueline J. M.</b></article>
+    <article>Children are prepared for kindergarten, focused on learning, not just play.<b>Torrey J.</b></article></div></div></div>
+</section>
+
+<!-- ABOUT -->
+<style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.card{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:22px}
+.pillars article,.quotes article,.progs article,.prod,.parts article,.steps li,.page:not(#p-portal) .card{border-radius:255px 18px 225px 18px/18px 225px 18px 255px;border-width:2.5px}
+.info{margin:0;white-space:pre-wrap;font:600 16px/1.7 Nunito}.copy{float:right}@media(max-width:760px){.two{grid-template-columns:1fr}}</style>
+<section class="page" id="p-about"><div class="band"><div class="wrap two">
+  <div><h1>About Lighthouse</h1><p>Our mission is to support every child's emotional, social, intellectual and physical growth through discovery and exploration, while meeting the individual needs of each child and family.</p>
+  <p>We're licensed by the Alabama Department of Human Resources and inspected every year by the Jefferson County Health Department. Breakfast, a hot lunch and an afternoon snack are served daily, planned on USDA guidelines and Health Department requirements, with milk and water every day.</p>
+  <h3>Our leadership</h3><p>Meet our director and lead teachers. <em style="color:var(--mute)">(Names and photos come from the current Leadership page at launch.)</em></p></div>
+  <div class="card"><button class="btn sm ghost copy" data-copy="#contact">Copy</button><h3 style="margin-top:0">Visit or call</h3>
+<pre class="info" id="contact">Lighthouse Child Development Center
+3965 Parkwood Rd, Bessemer, AL 35022
+205-434-2954
+lighthousekidscenter@gmail.com
+
+Nursery & Infant I: 6:30 AM – 5:30 PM
+Infant II: 7:00 AM – 5:30 PM</pre>
+  <p><a href="https://www.facebook.com/LighthouseChildDevelopementCenter">Facebook page</a> · <a href="https://lighthousechilddevelopmentcenter.com">current website</a></p></div>
+</div></div></section>
+
+<!-- PROGRAMS -->
+<style>.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.progs article{background:var(--card);border-radius:20px;overflow:hidden;border:2px solid var(--line)}.progs svg{display:block;width:100%;height:auto}.progs div{padding:16px 18px}.progs b{font:600 22px Fredoka}
+@media(max-width:860px){.progs{grid-template-columns:1fr 1fr}}@media(max-width:520px){.progs{grid-template-columns:1fr}}</style>
+<section class="page" id="p-programs"><div class="band"><div class="wrap"><h1>Programs</h1><p style="max-width:62ch">Every room follows the Abeka curriculum at its own pace, with play-based learning centers and daily outdoor time.</p><div class="progs" id="progs"></div></div></div></section>
+
+<!-- ENROLL -->
+<style>.form{display:grid;gap:12px;max-width:640px}.form label{font-weight:800}.form input,.form textarea,.form select,.row input{width:100%;min-height:46px;font:16px Nunito;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}.form fieldset{border:2px solid var(--line);border-radius:14px;display:grid;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;counter-reset:s}.steps li{background:var(--card);border-radius:16px;padding:16px;border:2px solid var(--line)}.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:700 18px Fredoka;margin-bottom:8px}
+.saved{background:var(--good);border-radius:14px;padding:14px 16px;font-weight:700}@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}</style>
+<section class="page" id="p-enroll"><div class="band"><div class="wrap"><h1>Enroll your child</h1>
+  <ol class="steps"><li>Schedule a tour and meet the director.</li><li>Complete enrollment forms online in the portal.</li><li>Upload immunization and health records securely.</li><li>Set up tuition autopay and your family login.</li></ol>
+  <form class="form card" data-form="tour"><h3 style="margin:0">Schedule a tour</h3><div class="two"><div><label for="fn">First name</label><input id="fn" required autocomplete="given-name"></div><div><label for="ln">Last name</label><input id="ln" required autocomplete="family-name"></div></div>
+  <div class="two"><div><label for="ph">Phone</label><input id="ph" type="tel" required autocomplete="tel"></div><div><label for="em">Email</label><input id="em" type="email" required autocomplete="email"></div></div>
+  <label for="age">Program</label><select id="age"><option>Infants I</option><option>Infants II</option><option>Wobblers</option><option>Pre-K2</option><option>Pre-K3</option><option>Pre-K4</option></select>
+  <label for="note">Message</label><textarea id="note" rows="3"></textarea><button class="btn">Request a tour</button></form>
+</div></div></section>
+
+<!-- SHOP -->
+<style>.shopgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.prod{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}.prod svg{display:block;width:100%;height:auto}.prod div{padding:14px 16px;display:grid;gap:4px}.prod small{color:var(--mute);font-weight:800}.prod strong{font:600 19px Fredoka}.prod span{font-weight:800}
+#cart{position:fixed;right:0;top:0;bottom:0;width:min(400px,100%);background:var(--card);z-index:40;transform:translateX(105%);transition:transform .3s;padding:22px;box-shadow:-8px 0 30px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:12px}#cart.open{transform:none}
+#cart ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;overflow:auto}#cart li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}#cart .tot{border-top:2px solid var(--line);padding-top:10px;grid-template-columns:1fr auto;font-size:19px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:none;color:var(--ink);font-weight:800}
+@media(max-width:860px){.shopgrid{grid-template-columns:1fr 1fr}}@media(max-width:500px){.shopgrid{grid-template-columns:1fr}}</style>
+<section class="page" id="p-shop"><div class="band"><div class="wrap"><h1>Lighthouse shop</h1><p>Spirit wear, supply kits and event orders. Pick up at the front desk or add to your tuition bill. <small style="color:var(--mute)">Sample products and prices.</small></p><div class="shopgrid" id="products"></div></div></div></section>
+<aside id="cart" aria-label="Cart"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Your cart</h2><button class="btn sm ghost" id="cartClose">Close</button></div><ul id="cartBody"></ul><button class="btn" id="checkout">Checkout</button></aside>
+
+<!-- PARTNERS -->
+<style>.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.parts article{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}.parts .feat{border-color:var(--sea);border-width:3px}.parts a{display:block;margin-top:6px;font-weight:800}.parts b{display:block;font:600 19px Fredoka;margin-bottom:4px}.parts small{color:var(--mute);font-weight:800}
+@media(max-width:860px){.parts{grid-template-columns:1fr 1fr}}@media(max-width:500px){.parts{grid-template-columns:1fr}}</style>
+<section class="page" id="p-partners"><div class="band"><div class="wrap"><h1>Community partners</h1><p style="max-width:64ch">Local churches, pediatric clinics, kindergartens and businesses that support Lighthouse families. Partners get a profile, family-only offers in the portal, and sponsorship of events. <small style="color:var(--mute)">Slots other than CustodyStone and Speyro are open placeholders.</small></p>
+  <div class="parts"><article class="feat"><small>Co-parenting</small><b>CustodyStone</b>Shared custody calendars keep pickups clear: teachers see who is authorized each day. <a href="https://custodystone.com">custodystone.com</a></article><article class="feat"><small>Payments</small><b>Speyro</b>Speyro.SCHOOL runs tuition, autopay and shop checkout for every family. <a href="https://speyro.com">speyro.com</a></article><article><small>Faith</small><b>Church partner</b>Vacation Bible school and family nights.</article><article><small>Health</small><b>Pediatric clinic</b>Well-child reminders and immunization drives.</article><article><small>Education</small><b>Kindergarten bridge</b>Pre-K4 transition visits and readiness checks.</article></div>
+  <form class="form card" data-form="partner" style="margin-top:28px"><h3 style="margin:0">Become a partner</h3><label for="org">Organization</label><input id="org" required><label for="pem">Contact email</label><input id="pem" type="email" required><label for="pk">Partnership type</label><select id="pk"><option>Sponsor</option><option>Health</option><option>Faith</option><option>Education</option><option>Vendor</option></select><button class="btn">Apply</button></form>
+</div></div></section>
+
+<!-- CAREERS -->
+<section class="page" id="p-careers"><div class="band"><div class="wrap two"><div><h1>Work at Lighthouse</h1><p>Join a team that loves children and loves the Lord. New hires are onboarded entirely in the portal: offer letter, tax forms, fingerprint background check, CPR, orientation, and CPE training hours tracked for you.</p>
+  <ul class="checks"><li class="done">Lead and assistant teachers</li><li class="done">Infant caregivers</li><li class="done">Floaters and substitutes</li><li class="done">Cook and kitchen aide</li></ul></div>
+  <form class="form card" data-form="apply"><h3 style="margin:0">Apply</h3><label for="an">Full name</label><input id="an" required autocomplete="name"><label for="ae">Email</label><input id="ae" type="email" required><label for="ar">Position</label><select id="ar"><option>Lead teacher</option><option>Assistant teacher</option><option>Infant caregiver</option><option>Floater</option><option>Kitchen</option></select><label for="ax">Experience</label><textarea id="ax" rows="3"></textarea><button class="btn">Submit application</button></form>
+</div></div></section>
+
+<!-- PORTAL -->
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0;background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;min-height:620px}
+.side{background:var(--seaD);color:#fff;padding:18px;display:flex;flex-direction:column;gap:14px}.side small{opacity:.92}
+.roles{display:grid;grid-template-columns:1fr;gap:2px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}.roles button{text-align:left;padding:0 12px;min-height:38px;border:0;border-radius:9px;background:none;color:#fff;font:800 13px Nunito;cursor:pointer}.roles button[aria-pressed=true]{background:var(--sun);color:#10232a}
+#tabs{display:grid;gap:4px}#tabs button{text-align:left;min-height:44px;border:0;border-radius:12px;background:none;color:#fff;font:800 15px Nunito;padding:0 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}#tabs button[aria-current=true]{background:#fff;color:var(--seaD)}#tabs b{background:var(--red);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.secure{margin-top:auto;font-size:13px;background:rgba(0,0,0,.2);border-radius:12px;padding:10px}
+#view{padding:clamp(18px,3vw,32px);outline:none}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{background:var(--bg);border-radius:18px;padding:16px;display:grid;gap:2px;border:2px solid var(--line)}.tile span{font-weight:800;color:var(--mute);font-size:14px}.tile strong{font:600 26px Fredoka}#view h2{font-size:clamp(30px,3.6vw,40px)}.tile small{color:var(--mute)}.tile.ok{background:var(--good)}.tile.bad{background:var(--bad)}.tile.wide{max-width:520px}
+.timeline{list-style:none;padding:0;margin:0;display:grid;gap:8px}.timeline li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 14px;background:var(--bg);border-radius:12px}.timeline time{font-weight:800;color:var(--sea);white-space:nowrap}:root[data-theme=dark] .timeline time{color:var(--sun)}
+.note{color:var(--mute);font-size:15px;max-width:70ch}
+.chat{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px}.chat aside{display:grid;gap:6px;align-content:start}.chat aside button{text-align:left;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px Nunito;padding:6px 12px}.chat aside button[aria-current=true]{border-color:var(--sea)}
+.bubbles{display:grid;gap:10px;margin-bottom:12px}.bubbles p{margin:0;max-width:80%;background:var(--bg);border-radius:16px 16px 16px 4px;padding:10px 14px}.bubbles p.me{justify-self:end;background:var(--sea);color:#fff;border-radius:16px 16px 4px 16px}.bubbles b{display:block;font-size:13px}.bubbles time{display:block;font-size:13px;opacity:.85}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1;min-width:180px}
+.posts{display:grid;gap:16px;margin-top:16px}.post{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;background:var(--bg);border-radius:18px;padding:12px;align-items:start}.post .pic{position:relative;border-radius:12px;overflow:hidden}.post svg{display:block;width:100%;height:auto}.post time{color:var(--mute);font-size:14px}
+.veil{position:absolute;inset:auto 8px 8px 8px;background:rgba(16,35,42,.88);color:#fff;font-size:13px;font-weight:800;border-radius:8px;padding:5px 8px}.like{border:2px solid var(--line);background:var(--card);color:var(--red);border-radius:999px;min-height:36px;padding:0 14px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{padding:10px 8px;border-bottom:2px solid var(--line);text-align:left;vertical-align:middle}th{font-size:14px;color:var(--mute)}.num{text-align:right;white-space:nowrap}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;white-space:nowrap}.chip.good{background:var(--good)}.chip.warn{background:var(--warn)}.chip.bad{background:var(--bad)}.chip.info{background:var(--info)}
+.lock{background:var(--bg);border:2px dashed var(--sea);border-radius:18px;padding:22px;max-width:560px}
+.checks{list-style:none;padding:0;display:grid;gap:6px}.checks li{padding-left:30px;position:relative}.checks li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}.checks li.done::before{background:var(--sea);border-color:var(--sea)}.checks label{display:flex;gap:8px;align-items:center;margin-left:-30px}.checks input{width:20px;height:20px;accent-color:var(--sea)}
+.ratio{font-weight:800}.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.kid{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:14px;display:grid;gap:4px;cursor:pointer;font:16px Nunito;min-height:96px}.kid.in{background:var(--good);border-color:#3b7d3a}.kid em{font-style:normal;font-weight:800;color:var(--red);font-size:14px}:root[data-theme=dark] .kid em{color:#ff9a9a}
+.tag{display:flex;gap:8px;align-items:center;font-weight:600!important}
+.bar{height:12px;background:var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}.bar i.g{background:#3b9a4c}.bar i.r{background:var(--red)}
+.courses{list-style:none;padding:0;display:grid;gap:8px}.courses li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 14px}
+.cor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.corT{text-align:left;border:0;border-radius:20px;padding:20px;color:#fff;display:grid;gap:4px;cursor:pointer;font:16px Nunito}.corT span{font:600 20px Fredoka}.corT strong{font:700 clamp(40px,6vw,56px)/1 Fredoka}.corT.c{background:var(--red)}.corT.o{background:var(--sea)}.corT.r{background:#e8a200;color:#10232a}
+.alerts{list-style:none;padding:0;display:grid;gap:8px}.alerts button{width:100%;text-align:left;min-height:44px;border:0;border-radius:12px;padding:8px 14px;font:700 15px Nunito;color:var(--ink);cursor:pointer}.alerts .bad{background:var(--bad)}.alerts .warn{background:var(--warn)}.alerts .info{background:var(--info)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px}.person header{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.person small{display:block;color:var(--mute)}.small{font-size:14px;margin:0 0 6px}
+.cpe{display:grid;gap:10px}.cperow{display:grid;grid-template-columns:160px 1fr 56px;gap:12px;align-items:center}
+.empty{color:var(--mute)}
+.cust{display:block;font-style:normal;font-size:13px;font-weight:700;background:var(--info);border-radius:8px;padding:4px 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.spark{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:180px;background:var(--bg);border-radius:16px;padding:14px}.spark div{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font-size:13px}.spark i{align-self:end;display:block;background:var(--sea);border-radius:8px 8px 0 0;min-height:4px}.spark b{white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}.flow span{flex:1 1 160px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px;font-weight:800}.flow span.sp{background:var(--sea);color:#fff;border-color:var(--sea)}.flow small{font-weight:600}.flow b{font-size:22px;color:var(--red)}
+.codebox{position:relative;background:#10232a;color:#e9f6f7;border-radius:14px;padding:14px}.codebox pre{margin:0;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace}.codebox .btn{position:absolute;right:10px;top:10px;color:#fff}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.app{grid-template-columns:1fr}.chat{grid-template-columns:1fr}.chat aside,#tabs{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.chat aside button,#tabs button{flex:none;white-space:nowrap}.secure{display:none}}
+@media(max-width:620px){.grid3,.cor{grid-template-columns:1fr}.post{grid-template-columns:1fr}.cperow{grid-template-columns:1fr 50px}.cperow .bar{grid-column:1/-1;order:3}.courses li{grid-template-columns:1fr auto}.courses .btn{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:800;font-size:13px}.stack td:empty{display:none}}
+</style>
+<section class="page" id="p-portal"><div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(30px,4vw,44px)">Family &amp; staff portal</h1><p class="note" style="margin-top:-6px">Switch between the five views: owner, administrator, office staff, caregiver/teacher and parent/guardian. Sample data; nothing leaves this page.</p>
+  <div class="app"><aside class="side"><img src="brand/icon-white.webp" alt="" width="60" height="160" style="height:56px;width:auto;align-self:flex-start"><div class="roles" role="group" aria-label="View as"><button data-role="owner">Owner · corporate</button><button data-role="admin">Administrator</button><button data-role="office">Office staff</button><button data-role="teacher">Caregiver / teacher</button><button data-role="parent">Parent / guardian</button></div>
+    <small id="who"></small><nav id="tabs" aria-label="Portal sections"></nav>
+    <div class="secure">Role-based access · encrypted records · every health-record view logged · BAAs with health-data vendors</div></aside>
+    <div id="view" tabindex="-1" aria-live="polite"></div></div>
+</div></div></section>
+</main>
+
+<style>
+footer{background:#0a3550;color:#e6f2f3}footer .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}footer b{font:600 18px Fredoka;color:var(--sun);display:block;margin-bottom:6px}footer a{display:block;padding:3px 0}
+footer.band{padding-bottom:110px}footer a{text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child,footer .wrap>div:last-child{grid-column:1/-1}}
+#wiseBtn{position:fixed;right:18px;bottom:18px;z-index:30;min-height:52px;border:0;border-radius:999px;padding:0 20px;background:var(--sun);color:#10232a;font:700 16px Fredoka;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+#wise{position:fixed;right:18px;bottom:82px;z-index:30;width:min(380px,calc(100% - 36px));background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden}#wise.open{display:flex}
+#wise header{background:var(--sea);color:#fff;padding:12px 16px}#wise header b{font:600 18px Fredoka}#wise header small{display:block;opacity:.92}
+#wout{max-height:280px;overflow:auto;padding:12px 14px;display:grid;gap:8px}#wout p{margin:0;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:15px}#wout p.me{justify-self:end;background:var(--sea);color:#fff}
+#wiseF{display:flex;gap:8px;padding:10px;border-top:2px solid var(--line)}#wiseF input{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:16px Nunito;background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:20px;padding:24px;max-width:440px;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(6,51,58,.6)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#10232a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;z-index:60;transition:transform .3s}#toast.on{transform:translate(-50%,0)}
+</style>
+<footer class="band"><div class="wrap">
+  <div><img src="brand/full-white.webp" alt="Lighthouse Child Development Center" width="380" height="120" style="display:block;width:100%;max-width:260px;height:auto;margin-bottom:14px">3965 Parkwood Rd<br>Bessemer, AL 35022<br>205-434-2954</div>
+  <div><b>Explore</b><a href="#about">About</a><a href="#programs">Programs</a><a href="#enroll">Enroll</a><a href="#careers">Careers</a></div>
+  <div><b>Families</b><a href="#portal">Portal login</a><a href="#shop">Shop</a><a href="#partners">Partners</a></div>
+  <div><b>Trust</b>Licensed by Alabama DHR · inspected annually by Jefferson County Health Department<br><a href="https://www.facebook.com/LighthouseChildDevelopementCenter">Facebook</a></div>
+</div></footer>
+
+<button id="wiseBtn" aria-controls="wise">Ask WisePIRIT</button>
+<section id="wise" aria-label="WisePIRIT assistant"><header><b>WisePIRIT</b><small>Answers from live COR data · try "who owes tuition?"</small></header><div id="wout" aria-live="polite"><p>Hi! Ask about check-ins, tuition, background checks, CPE hours or room ratios.</p></div>
+<form id="wiseF"><label class="sr" for="wq">Ask WisePIRIT</label><input id="wq" autocomplete="off" placeholder="Ask a question"><button class="btn sm">Ask</button></form></section>
+<dialog id="modal"><h3 id="mTitle" style="margin-top:0"></h3><div id="mBody"></div><p><button class="btn sm ghost" data-close>Close</button></p></dialog>
+<div id="toast" role="status"></div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+"use strict";
+/* Lighthouse Child Development Center — site + family/staff/owner portal
+   Written in TypeScript, compiled to ES2020 and inlined into index.html. */
+const CPE_GOAL = 12; // sample annual goal; set to your DHR requirement
+const ROUTES = ['home', 'about', 'programs', 'enroll', 'shop', 'partners', 'careers', 'portal'];
+const RATIO = { 'Infants I': 5, 'Infants II': 5, Wobblers: 7, 'Pre-K2': 8, 'Pre-K3': 12, 'Pre-K4': 18 }; // sample limits
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const now = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+const localDate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const daysUntil = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Math.round((new Date(y, m - 1, d).getTime() - new Date(new Date().toDateString()).getTime()) / 864e5); };
+const plusDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return localDate(d); };
+const store = { get(k, f) { try {
+        const v = localStorage.getItem('lh.' + k);
+        return v ? JSON.parse(v) : f;
+    }
+    catch {
+        return f;
+    } }, set(k, v) { try {
+        localStorage.setItem('lh.' + k, JSON.stringify(v));
+    }
+    catch { /* storage unavailable */ } } };
+/* ---------- sample data (fictional) ---------- */
+const S = {
+    role: store.get('role', 'parent'),
+    tab: '',
+    cart: store.get('cart', {}),
+    phiUnlocked: false,
+    children: [
+        { id: 'c1', name: 'Ava M.', room: 'Pre-K3', in: true, time: '7:42 AM', consent: true, allergy: 'Peanuts', parent: 'Jordan M.', meds: 'EpiPen on file (office)' },
+        { id: 'c2', name: 'Eli R.', room: 'Pre-K3', in: true, time: '7:55 AM', consent: false, parent: 'Dana R.', custody: 'Today: Dana R. (Mom\'s week). Pat R. not authorized until Friday 6:00 PM.' },
+        { id: 'c3', name: 'Nova T.', room: 'Pre-K3', in: false, consent: true, parent: 'Chris T.' },
+        { id: 'c4', name: 'Micah B.', room: 'Wobblers', in: true, time: '6:48 AM', consent: true, parent: 'Lee B.', custody: 'Today: Jamie B. picks up at 4:30 PM (handoff day).' },
+        { id: 'c5', name: 'Zoe K.', room: 'Infants II', in: true, time: '7:10 AM', consent: true, allergy: 'Dairy', parent: 'Sam K.' },
+        { id: 'c6', name: 'Jonah P.', room: 'Pre-K4', in: true, time: '8:05 AM', consent: true, parent: 'Riley P.' },
+        { id: 'c7', name: 'Lila S.', room: 'Pre-K4', in: false, consent: false, parent: 'Morgan S.' },
+    ],
+    msgs: [
+        { id: 1, thread: 'Ms. Carter · Pre-K3', from: 'Ms. Carter', text: 'Ava painted a lighthouse today and told everyone it keeps boats safe.', at: '10:14 AM' },
+        { id: 2, thread: 'Ms. Carter · Pre-K3', from: 'You', text: 'She has not stopped talking about it! Thank you.', at: '10:20 AM', mine: true },
+        { id: 3, thread: 'Front office', from: 'Office', text: 'Reminder: picture day is next Friday. Order forms are in the Shop.', at: 'Yesterday' },
+    ],
+    posts: [
+        { id: 1, by: 'Ms. Carter', room: 'Pre-K3', text: 'Letter L week: we built lighthouses from cups and flashlights.', at: '11:02 AM', scene: 0, kids: ['c1', 'c2', 'c3'], likes: 9 },
+        { id: 2, by: 'Ms. Hayes', room: 'Wobblers', text: 'Sensory bins and a lot of giggles on the playground this morning.', at: '9:30 AM', scene: 1, kids: ['c4'], likes: 14 },
+        { id: 3, by: 'Director', room: 'All rooms', text: 'Hot lunch today: baked chicken, green beans, rice and fruit cup.', at: '8:00 AM', scene: 2, kids: [], likes: 6 },
+    ],
+    staff: [
+        { id: 's1', name: 'Tasha Carter', title: 'Lead teacher', room: 'Pre-K3', bgExp: plusDays(410), bg: 'clear', cpe: 9, status: 'active', steps: {} },
+        { id: 's2', name: 'Monica Hayes', title: 'Lead teacher', room: 'Wobblers', bgExp: plusDays(38), bg: 'due', cpe: 4, status: 'active', steps: {} },
+        { id: 's3', name: 'Grace Owens', title: 'Infant caregiver', room: 'Infants II', bgExp: plusDays(220), bg: 'clear', cpe: 12, status: 'active', steps: {} },
+        { id: 's4', name: 'Derrick Lane', title: 'Assistant teacher', room: 'Pre-K4', bgExp: plusDays(-3), bg: 'due', cpe: 6, status: 'active', steps: {} },
+        { id: 's5', name: 'Kayla Brooks', title: 'New hire · floater', room: 'Pre-K2', bgExp: '', bg: 'pending', cpe: 0, status: 'onboarding', steps: { offer: true, tax: true } },
+    ],
+    invoices: [
+        { id: 'INV-1042', family: 'Jordan M.', desc: 'Weekly tuition · Pre-K3', amt: 165, due: plusDays(2), paid: false },
+        { id: 'INV-1041', family: 'Jordan M.', desc: 'Weekly tuition · Pre-K3', amt: 165, due: plusDays(-5), paid: true },
+        { id: 'INV-1039', family: 'Dana R.', desc: 'Weekly tuition · Pre-K3', amt: 165, due: plusDays(-2), paid: false },
+        { id: 'INV-1038', family: 'Lee B.', desc: 'Weekly tuition · Wobblers', amt: 180, due: plusDays(-1), paid: true },
+        { id: 'INV-1037', family: 'Sam K.', desc: 'Weekly tuition · Infants II', amt: 195, due: plusDays(3), paid: false },
+        { id: 'INV-1036', family: 'Riley P.', desc: 'Weekly tuition · Pre-K4', amt: 150, due: plusDays(-6), paid: true },
+    ],
+    products: [
+        { id: 'p1', name: 'Lighthouse spirit tee', price: 18, cat: 'Spirit wear', scene: 0 },
+        { id: 'p2', name: 'Pre-K supply kit', price: 42, cat: 'School supplies', scene: 1 },
+        { id: 'p3', name: 'Abeka home reader set', price: 35, cat: 'Learning', scene: 2 },
+        { id: 'p4', name: 'Nap mat + blanket', price: 29, cat: 'Essentials', scene: 3 },
+        { id: 'p5', name: 'Picture day package', price: 25, cat: 'Events', scene: 4 },
+        { id: 'p6', name: 'Name-label pack (60)', price: 14, cat: 'Essentials', scene: 5 },
+    ],
+    audit: [
+        { at: '8:12 AM', who: 'Tasha Carter', what: 'Viewed allergy record · Ava M.' },
+        { at: '7:58 AM', who: 'System', what: 'Encrypted nightly backup verified' },
+    ],
+};
+const ONBOARD = [['offer', 'Offer letter signed'], ['tax', 'I-9 and W-4 complete'], ['bg', 'Fingerprint background check (state + FBI) cleared'], ['cpr', 'Pediatric CPR / first aid on file'], ['orient', 'Orientation + safe-sleep training'], ['portal', 'Portal account + door code issued']];
+const OFFBOARD = [['time', 'Final timesheet approved'], ['keys', 'Keys, badge and fob returned'], ['access', 'Portal and door access revoked'], ['pay', 'Final pay processed'], ['roster', 'Removed from licensing staff roster'], ['file', 'Exit record filed (kept per retention policy)']];
+const COURSES = [['Safe sleep & SIDS prevention', 2], ['Recognizing and reporting child abuse', 2], ['Abeka curriculum in the classroom', 3], ['Allergy & medication administration', 1.5], ['Positive guidance & behavior', 2]];
+const TABS = {
+    owner: [['corp', 'Corporate dashboard'], ['cor', 'COR command'], ['speyro', 'Speyro.SCHOOL payments'], ['ledger', 'Ledger'], ['partners', 'Partners'], ['audit', 'Access log']],
+    admin: [['cor', 'COR command'], ['people', 'Onboard & terminate'], ['checks', 'Background checks'], ['cpe', 'CPE tracker'], ['health', 'Health log'], ['audit', 'Access log']],
+    office: [['desk', 'Front desk'], ['ledger', 'Billing'], ['messages', 'Messages'], ['tours', 'Tours & enrollment']],
+    teacher: [['roster', 'Check-in roster'], ['messages', 'Messages'], ['post', 'Post an update'], ['health', 'Health log'], ['training', 'My training']],
+    parent: [['today', 'Today'], ['messages', 'Messages'], ['feed', 'Class feed'], ['pay', 'Pay tuition'], ['health', 'Health & forms']],
+};
+const ROLE_NAME = { owner: 'Owner', admin: 'Administrator', office: 'Office staff', teacher: 'Caregiver / teacher', parent: 'Parent / guardian' };
+const WHO = { owner: 'Owner · corporate view', admin: 'Center director · administrator', office: 'Front office · billing & enrollment', teacher: 'Tasha Carter · Pre-K3', parent: 'Jordan M. · guardian of Ava' };
+const S_EVENTS = [['payment.succeeded', 'INV-1041 · Jordan M. · $165.00', '7:43 AM'], ['autopay.enabled', 'Riley P. · weekly', 'Yesterday'], ['payment.failed', 'INV-1039 · Dana R. · card declined', 'Mon'], ['payout.paid', '$2,310.00 to operating account', 'Mon']];
+const TOURS = [['Wed 9:30 AM', 'Alexis W.', 'Infants I', 'Confirmed'], ['Thu 2:00 PM', 'Marcus D.', 'Pre-K3', 'Requested'], ['Fri 10:00 AM', 'Priya N.', 'Pre-K4', 'Confirmed']];
+const log = (what) => { S.audit.unshift({ at: now(), who: WHO[S.role].split(' · ')[0], what }); };
+/* ---------- small illustrated scenes (no photos needed) ---------- */
+const LINES = ['#2a8fc4', '#d83935', '#3b7d3a', '#6a4c93', '#1f5fa8', '#b36b00'];
+function scene(n, label = '') {
+    // One shared sky; only the line-art ground and clouds change colour per card.
+    const k = LINES[n % LINES.length], sx = 40 + (n % 3) * 22, cx = 104 + (n % 3) * 20, hill = 116 + (n % 3) * 6;
+    const cloud = (x, y, s) => `<path d="M${x} ${y} h${44 * s} a${9 * s} ${9 * s} 0 0 0 -6 -16 a${12 * s} ${12 * s} 0 0 0 -22 -6 a${10 * s} ${10 * s} 0 0 0 -16 22 Z"/>`;
+    return `<svg viewBox="0 0 320 180" role="img" aria-label="${esc(label)}"><rect width="320" height="180" fill="#e3f4f6"/>
+  <circle cx="${sx}" cy="46" r="20" fill="#ffe08a" stroke="#e8a200" stroke-width="3"/>
+  <g fill="#fff" stroke="${k}" stroke-width="3" stroke-linejoin="round">${cloud(cx, 44, 1)}${cloud(280, 70, .62)}</g>
+  <g fill="none" stroke="${k}" stroke-width="3.5" stroke-linecap="round"><path d="M-4 ${hill + 10} Q70 ${hill - 14} 150 ${hill + 6} T324 ${hill}"/><path d="M-4 ${hill + 34} Q90 ${hill + 16} 170 ${hill + 34} T324 ${hill + 28}"/><path d="M30 ${hill + 54} q30 -10 60 0 M180 ${hill + 52} q34 -10 68 0" opacity=".7"/></g>
+  <use href="#mark" x="196" y="${hill - 96}" width="52" height="100"/></svg>`;
+}
+/* ---------- router with rotating-beam transition ---------- */
+let current = 'home';
+let busy = false;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(r) {
+    $$('.page').forEach((p) => p.classList.toggle('on', p.id === 'p-' + r));
+    $$('.nav a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + r ? 'page' : 'false'));
+    current = r;
+    document.title = r === 'home' ? 'Lighthouse Child Development' : `${r[0].toUpperCase() + r.slice(1)} · Lighthouse`;
+    if (r === 'portal')
+        renderPortal();
+    if (r === 'shop')
+        renderShop();
+    window.scrollTo(0, 0);
+    $('#menu').classList.remove('open');
+}
+function go() {
+    const r = (location.hash.slice(1) || 'home');
+    const target = ROUTES.includes(r) ? r : 'home';
+    if (target === current && $('.page.on'))
+        return;
+    if (reduced || busy || !$('.page.on')) {
+        show(target);
+        return;
+    }
+    busy = true;
+    const ov = $('#beacon');
+    ov.classList.add('on');
+    setTimeout(() => show(target), 560);
+    setTimeout(() => { ov.classList.remove('on'); busy = false; }, 1150);
+}
+/* ---------- portal ---------- */
+function renderPortal() {
+    if (!TABS[S.role])
+        S.role = 'owner';
+    const tabs = TABS[S.role];
+    if (!tabs.some(([k]) => k === S.tab))
+        S.tab = tabs[0][0];
+    $$('.roles button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.role === S.role)));
+    $('#who').textContent = WHO[S.role];
+    $('#tabs').innerHTML = tabs.map(([k, l]) => `<button data-tab="${k}" aria-current="${k === S.tab}">${l}${k === 'messages' ? '<b>2</b>' : ''}</button>`).join('');
+    const views = { today, messages, feed, pay, health, roster, post, training, cor, people, checks, cpe, ledger, audit, corp, speyro, partners, desk, tours };
+    $('#view').innerHTML = (views[S.tab] || today)();
+}
+function today() {
+    const c = S.children[0], next = S.invoices.find((i) => i.family === c.parent && !i.paid);
+    return `<h2>Good ${new Date().getHours() < 12 ? 'morning' : 'afternoon'}, Jordan</h2>
+  <div class="grid3"><div class="tile ok"><span>Ava is</span><strong>${c.in ? 'Checked in' : 'Not here yet'}</strong><small>${c.in ? 'Arrived ' + c.time + ' · Pre-K3' : 'Pre-K3'}</small></div>
+  <div class="tile"><span>Today she</span><strong>Ate all lunch</strong><small>Nap 12:30–2:05 · 1 diaper-free day streak</small></div>
+  <div class="tile ${next && daysUntil(next.due) < 0 ? 'bad' : ''}"><span>Next payment</span><strong>${next ? money(next.amt) : 'Paid up'}</strong><small>${next ? 'Due ' + next.due : 'Thank you!'}</small></div></div>
+  <h3>Daily report</h3><ol class="timeline"><li><time>7:42 AM</time>Dropped off by Jordan M.</li><li><time>8:15 AM</time>Breakfast: oatmeal, banana, milk</li><li><time>10:00 AM</time>Circle time · letter L, Abeka phonics</li><li><time>11:30 AM</time>Hot lunch · baked chicken, green beans</li><li><time>12:30 PM</time>Nap time</li></ol>`;
+}
+function messages() {
+    const threads = [...new Set(S.msgs.map((m) => m.thread))];
+    const t = threads[0];
+    return `<h2>Messages</h2><p class="note">Messages are encrypted in transit and at rest, and kept with your child's record. Staff never use personal phones.</p>
+  <div class="chat"><aside>${threads.map((x, i) => `<button aria-current="${i === 0}">${esc(x)}</button>`).join('')}</aside>
+  <div class="thread"><div class="bubbles" id="bubbles">${S.msgs.filter((m) => m.thread === t).map((m) => `<p class="${m.mine ? 'me' : ''}"><b>${esc(m.from)}</b>${esc(m.text)}<time>${esc(m.at)}</time></p>`).join('')}</div>
+  <form id="send" class="row"><label class="sr" for="msg">Message</label><input id="msg" placeholder="Write a message" autocomplete="off"><button class="btn">Send</button></form></div></div>`;
+}
+function postCard(p) {
+    const hidden = p.kids.filter((id) => !S.children.find((c) => c.id === id)?.consent).length;
+    return `<article class="post"><div class="pic">${scene(p.scene, p.text)}${hidden ? `<span class="veil">${hidden} child${hidden > 1 ? 'ren' : ''} blurred · no photo consent</span>` : ''}</div>
+  <div><b>${esc(p.by)}</b> · ${esc(p.room)} <time>${esc(p.at)}</time><p>${esc(p.text)}</p><button class="like" data-like="${p.id}">♥ ${p.likes}</button></div></article>`;
+}
+function feed() { return `<h2>Class feed</h2><p class="note">Private to enrolled families. Photos of a child appear only where a parent has signed photo consent; nothing is posted to public social media without separate written permission.</p><div class="posts">${S.posts.map(postCard).join('')}</div>`; }
+function pay() {
+    const mine = S.invoices.filter((i) => i.family === 'Jordan M.');
+    return `<h2>Pay tuition</h2><table class="stack"><thead><tr><th>Invoice</th><th>For</th><th>Due</th><th class="num">Amount</th><th></th></tr></thead><tbody>
+  ${mine.map((i) => `<tr><td>${i.id}</td><td>${esc(i.desc)}</td><td>${i.due}</td><td class="num">${money(i.amt)}</td><td>${i.paid ? '<span class="chip good">Paid</span>' : `<button class="btn sm" data-pay="${i.id}">Pay now</button>`}</td></tr>`).join('')}</tbody></table>
+  <p class="note">Payments are powered by <b>Speyro.SCHOOL</b>. Card and bank details are entered on Speyro's secure checkout and never touch Lighthouse servers. Autopay and DHR subsidy co-pays are supported.</p>`;
+}
+function health() {
+    const list = S.role === 'parent' ? S.children.slice(0, 1) : S.children;
+    if (!S.phiUnlocked)
+        return `<h2>${S.role === 'parent' ? 'Health & forms' : 'Health log'}</h2><div class="lock"><strong>Protected health information</strong><p>Allergies, medications and immunization records are encrypted and every view is written to the access log. Confirm it's you to continue.</p><button class="btn" id="unlock">Confirm and open</button></div>`;
+    return `<h2>${S.role === 'parent' ? 'Health & forms' : 'Health log'}</h2><table class="stack"><thead><tr><th>Child</th><th>Room</th><th>Allergy</th><th>Medication</th><th>Photo consent</th></tr></thead><tbody>
+  ${list.map((c) => `<tr><td>${esc(c.name)}</td><td>${c.room}</td><td>${c.allergy ? `<span class="chip bad">${esc(c.allergy)}</span>` : 'None listed'}</td><td>${esc(c.meds || '—')}</td><td>${c.consent ? '<span class="chip good">Signed</span>' : '<span class="chip warn">Missing</span>'}</td></tr>`).join('')}</tbody></table>
+  ${S.role === 'parent' ? '<h3>Forms</h3><ul class="checks"><li class="done">Enrollment agreement</li><li class="done">Immunization certificate</li><li class="done">Photo and media consent</li><li>Field trip permission · spring</li></ul>' : ''}`;
+}
+function roster() {
+    const mine = S.children.filter((c) => c.room === 'Pre-K3');
+    const here = mine.filter((c) => c.in).length;
+    return `<h2>Pre-K3 roster</h2><p class="ratio">${here} children · 1 teacher · ratio ${here}:1 <span class="chip ${here <= RATIO['Pre-K3'] ? 'good' : 'bad'}">limit ${RATIO['Pre-K3']}:1</span></p>
+  <div class="kids">${mine.map((c) => `<button class="kid ${c.in ? 'in' : ''}" data-kid="${c.id}"><strong>${esc(c.name)}</strong><span>${c.in ? 'In · ' + c.time : 'Tap to check in'}</span>${c.allergy ? `<em>Allergy: ${esc(c.allergy)}</em>` : ''}${c.custody ? `<i class="cust">CustodyStone · ${esc(c.custody)}</i>` : ''}</button>`).join('')}</div>`;
+}
+function post() {
+    const mine = S.children.filter((c) => c.room === 'Pre-K3');
+    return `<h2>Post an update</h2><form id="newpost" class="card form"><label for="ptext">What happened in class?</label><textarea id="ptext" rows="3" required>We read "Little Lighthouse" and drew our own beams.</textarea>
+  <fieldset><legend>Tag children in this photo</legend>${mine.map((c) => `<label class="tag"><input type="checkbox" value="${c.id}" ${c.consent ? '' : 'data-noconsent'}> ${esc(c.name)}${c.consent ? '' : ' <small>(no consent · will be blurred)</small>'}</label>`).join('')}</fieldset>
+  <button class="btn">Share with Pre-K3 families</button></form><div class="posts">${S.posts.filter((p) => p.room === 'Pre-K3').map(postCard).join('')}</div>`;
+}
+function bar(v, goal) { const p = Math.min(100, Math.round(v / goal * 100)); return `<div class="bar"><i style="width:${p}%" class="${p >= 100 ? 'g' : p < 50 ? 'r' : ''}"></i></div>`; }
+function training() {
+    const me = S.staff[0];
+    return `<h2>My training</h2><div class="tile wide"><span>Annual CPE hours</span><strong>${me.cpe} of ${CPE_GOAL}</strong>${bar(me.cpe, CPE_GOAL)}</div>
+  <h3>Courses</h3><ul class="courses">${COURSES.map(([n, h], i) => `<li><span>${n}</span><small>${h} hr</small><button class="btn sm ghost" data-course="${i}">Log completion</button></li>`).join('')}</ul>`;
+}
+/* --- owner: COR (Compliance · Operations · Reporting) --- */
+function corStats() {
+    const bgSoon = S.staff.filter((s) => s.status !== 'offboarding' && (s.bg !== 'clear' || daysUntil(s.bgExp) <= 60));
+    const cpeBehind = S.staff.filter((s) => s.status === 'active' && s.cpe < CPE_GOAL / 2);
+    const noConsent = S.children.filter((c) => !c.consent);
+    const here = S.children.filter((c) => c.in).length;
+    const billed = S.invoices.reduce((a, i) => a + i.amt, 0), collected = S.invoices.filter((i) => i.paid).reduce((a, i) => a + i.amt, 0);
+    const overdue = S.invoices.filter((i) => !i.paid && daysUntil(i.due) < 0);
+    return { bgSoon, cpeBehind, noConsent, here, billed, collected, overdue };
+}
+function cor() {
+    const s = corStats();
+    const comp = s.bgSoon.length + s.cpeBehind.length + s.noConsent.length;
+    const alerts = [
+        ...s.bgSoon.map((x) => ['bad', `Background check ${x.bg === 'pending' ? 'pending' : daysUntil(x.bgExp) < 0 ? 'expired' : 'expires in ' + daysUntil(x.bgExp) + ' days'} · ${x.name}`, 'checks']),
+        ...s.overdue.map((i) => ['warn', `Tuition overdue · ${i.family} · ${money(i.amt)}`, 'ledger']),
+        ...s.cpeBehind.map((x) => ['warn', `CPE behind · ${x.name} has ${x.cpe} of ${CPE_GOAL} hours`, 'cpe']),
+        ...s.noConsent.map((c) => ['info', `Photo consent missing · ${c.name}`, 'people']),
+    ];
+    return `<h2>COR command center</h2><div class="cor">
+  <button class="corT c" data-tab="checks"><span>Compliance</span><strong>${comp}</strong><small>open items · ${s.bgSoon.length} checks · ${s.cpeBehind.length} CPE · ${s.noConsent.length} consents</small></button>
+  <button class="corT o" data-tab="people"><span>Operations</span><strong>${s.here}/${S.children.length}</strong><small>children checked in · ${S.staff.filter((x) => x.status === 'active').length} staff on roster</small></button>
+  <button class="corT r" data-tab="ledger"><span>Reporting</span><strong>${Math.round(s.collected / s.billed * 100)}%</strong><small>collected · ${money(s.collected)} of ${money(s.billed)} billed</small></button></div>
+  <h3>Needs attention</h3><ul class="alerts">${alerts.map(([c, t, tab]) => `<li><button class="${c}" data-tab="${tab}">${esc(t)}</button></li>`).join('') || '<li class="empty">All clear.</li>'}</ul>
+  <h3>Rooms right now</h3><table class="stack"><thead><tr><th>Room</th><th class="num">Children in</th><th>Ratio limit</th></tr></thead><tbody>${Object.keys(RATIO).map((r) => `<tr><td>${r}</td><td class="num">${S.children.filter((c) => c.room === r && c.in).length}</td><td>${RATIO[r]}:1</td></tr>`).join('')}</tbody></table>`;
+}
+function people() {
+    return `<h2>Onboard & terminate</h2><form id="hire" class="row card"><label class="sr" for="hname">New hire name</label><input id="hname" placeholder="New hire name" required><button class="btn">Start onboarding</button></form>
+  <div class="people">${S.staff.map((p) => {
+        const flow = p.status === 'offboarding' ? OFFBOARD : ONBOARD;
+        const done = flow.filter(([k]) => p.steps[k]).length;
+        return `<article class="card person"><header><div><strong>${esc(p.name)}</strong><small>${esc(p.title)} · ${p.room}</small></div><span class="chip ${p.status === 'active' ? 'good' : p.status === 'onboarding' ? 'info' : 'bad'}">${p.status}</span></header>
+    ${p.status === 'active' ? `<button class="btn sm ghost" data-term="${p.id}">Begin termination</button>` : `<p class="small">${done} of ${flow.length} steps</p>${bar(done, flow.length)}<ul class="checks">${flow.map(([k, l]) => `<li><label><input type="checkbox" data-step="${p.id}:${k}" ${p.steps[k] ? 'checked' : ''}> ${l}</label></li>`).join('')}</ul>${done === flow.length ? `<button class="btn sm" data-finish="${p.id}">${p.status === 'onboarding' ? 'Activate employee' : 'Close record'}</button>` : ''}`}</article>`;
+    }).join('')}</div>`;
+}
+function checks() {
+    return `<h2>Background checks</h2><p class="note">Fingerprint checks run through the state and FBI as licensing requires; a screening vendor (for example Checkr) connects here for ordering and status updates.</p>
+  <table class="stack"><thead><tr><th>Staff</th><th>Status</th><th>Expires</th><th></th></tr></thead><tbody>${S.staff.map((p) => {
+        const d = p.bgExp ? daysUntil(p.bgExp) : null;
+        const st = p.bg === 'pending' ? ['info', 'Pending'] : d !== null && d < 0 ? ['bad', 'Expired'] : d !== null && d <= 60 ? ['warn', 'Due soon'] : ['good', 'Clear'];
+        return `<tr><td>${esc(p.name)}</td><td><span class="chip ${st[0]}">${st[1]}</span></td><td>${p.bgExp || '—'}</td><td>${p.bg === 'pending' ? '<small>Awaiting results</small>' : `<button class="btn sm ghost" data-order="${p.id}">Order renewal</button>`}</td></tr>`;
+    }).join('')}</tbody></table>`;
+}
+function cpe() {
+    return `<h2>CPE tracker</h2><p class="note">Annual goal ${CPE_GOAL} hours per staff member (sample · set it to your licensing requirement).</p>
+  <div class="cpe">${S.staff.filter((p) => p.status !== 'offboarding').map((p) => `<div class="cperow"><span>${esc(p.name)}</span>${bar(p.cpe, CPE_GOAL)}<b>${p.cpe}/${CPE_GOAL}</b></div>`).join('')}</div>`;
+}
+function ledger() {
+    const s = corStats();
+    return `<h2>Payments</h2><div class="grid3"><div class="tile"><span>Billed</span><strong>${money(s.billed)}</strong></div><div class="tile ok"><span>Collected</span><strong>${money(s.collected)}</strong></div><div class="tile bad"><span>Overdue</span><strong>${money(s.overdue.reduce((a, i) => a + i.amt, 0))}</strong></div></div>
+  <table class="stack"><thead><tr><th>Invoice</th><th>Family</th><th>Due</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${S.invoices.map((i) => `<tr><td>${i.id}</td><td>${esc(i.family)}</td><td>${i.due}</td><td class="num">${money(i.amt)}</td><td>${i.paid ? '<span class="chip good">Paid</span>' : daysUntil(i.due) < 0 ? `<button class="btn sm ghost" data-remind="${i.id}">Send reminder</button>` : '<span class="chip info">Open</span>'}</td></tr>`).join('')}</tbody></table>`;
+}
+function audit() { return `<h2>Access log</h2><p class="note">Every view of a health record, message export and permission change is recorded and can't be edited.</p><ol class="timeline">${S.audit.map((a) => `<li><time>${esc(a.at)}</time><b>${esc(a.who)}</b> · ${esc(a.what)}</li>`).join('')}</ol>`; }
+/* --- owner: corporate dashboard --- */
+function corp() {
+    const s = corStats(), enrolled = S.children.length, cap = 7 + 3;
+    const compScore = Math.max(0, 100 - (s.bgSoon.length * 8 + s.cpeBehind.length * 5 + s.noConsent.length * 3));
+    const weekly = [920, 980, 1010, 1020, 1020, 1060], mx = Math.max(...weekly);
+    return `<h2>Corporate dashboard</h2><p class="note">All locations roll up here. Bessemer is location 1; new sites appear as they open.</p>
+  <div class="kpis"><div class="tile"><span>Enrollment</span><strong>${enrolled}/${cap}</strong><small>${Math.round(enrolled / cap * 100)}% of licensed seats (sample)</small></div>
+  <div class="tile ok"><span>Collected this week</span><strong>${money(s.collected)}</strong><small>via Speyro.SCHOOL</small></div>
+  <div class="tile ${s.overdue.length ? 'bad' : ''}"><span>Past due</span><strong>${money(s.overdue.reduce((a, i) => a + i.amt, 0))}</strong><small>${s.overdue.length} famil${s.overdue.length === 1 ? 'y' : 'ies'}</small></div>
+  <div class="tile"><span>Compliance score</span><strong>${compScore}</strong><small>from COR · 100 is fully current</small></div></div>
+  <h3>Weekly billed revenue</h3><div class="spark">${weekly.map((v, i) => `<div><i style="height:${Math.round(v / mx * 100)}%"></i><small>W${i + 1}</small><b>$${v}</b></div>`).join('')}</div><p class="note">Sample weeks; live figures come from the Speyro.SCHOOL connector.</p>
+  <h3>Locations</h3><table class="stack"><thead><tr><th>Location</th><th class="num">Children</th><th class="num">Staff</th><th>Status</th></tr></thead><tbody><tr><td>Bessemer · 3965 Parkwood Rd</td><td class="num">${enrolled}</td><td class="num">${S.staff.length}</td><td><span class="chip good">Open</span></td></tr><tr><td>Location 2</td><td class="num">—</td><td class="num">—</td><td><span class="chip info">Planned</span></td></tr></tbody></table>`;
+}
+/* --- owner: Speyro.SCHOOL payments connector --- */
+function speyro() {
+    return `<h2>Speyro.SCHOOL payments</h2><div class="flow"><span>Family pays<br><small>portal · autopay · shop</small></span><b>→</b><span class="sp">Speyro.SCHOOL<br><small>checkout · autopay · payouts</small></span><b>→</b><span>Webhook to dashboard<br><small>COR Reporting · ledger</small></span></div>
+  <div class="grid3"><div class="tile ok"><span>Connector</span><strong>Sandbox</strong><small>switch to live after review</small></div><div class="tile"><span>Hosted at</span><strong style="font-size:19px">lighthouse.speyro.school</strong><small>proposed address</small></div><div class="tile"><span>Autopay families</span><strong>3 of 6</strong><small>sample</small></div></div>
+  <h3>Connector settings</h3><p class="note">Placeholders until Speyro.SCHOOL issues keys. The secret key and webhook secret live only on the server, never in the page.</p>
+  <div class="codebox"><button class="btn sm ghost" data-copy="#spcfg">Copy</button><pre id="spcfg">SPEYRO_SCHOOL_API_BASE=https://api.speyro.school/v1
+SPEYRO_SCHOOL_PUBLISHABLE_KEY=pk_test_REPLACE_ME
+SPEYRO_SCHOOL_SECRET_KEY=sk_test_REPLACE_ME        # server only
+SPEYRO_SCHOOL_WEBHOOK_SECRET=whsec_REPLACE_ME      # server only
+SPEYRO_SCHOOL_WEBHOOK_URL=https://lighthouse.speyro.school/api/speyro/webhook
+SPEYRO_SCHOOL_LOCATION_ID=bessemer-01</pre></div>
+  <h3>Events the dashboard listens for</h3><table class="stack"><thead><tr><th>Event</th><th>Detail</th><th>When</th></tr></thead><tbody>${S_EVENTS.map(([e, d, t]) => `<tr><td><code>${e}</code></td><td>${esc(d)}</td><td>${t}</td></tr>`).join('')}</tbody></table>`;
+}
+/* --- owner: partners --- */
+function partners() {
+    return `<h2>Partners</h2><div class="people">
+  <article class="card person"><header><div><strong>CustodyStone</strong><small>Co-parenting schedules</small></div><span class="chip good">Connected</span></header><p class="small">Approved custody calendars show teachers who is authorized to pick up each day, and flag handoff days at check-in.</p><a href="https://custodystone.com">custodystone.com</a></article>
+  <article class="card person"><header><div><strong>Speyro</strong><small>Payments · Speyro.SCHOOL</small></div><span class="chip good">Connected</span></header><p class="small">Tuition, autopay, shop orders and payouts, reported back to COR and this dashboard.</p><a href="https://speyro.com">speyro.com</a></article>
+  <article class="card person"><header><div><strong>Open slot</strong><small>Health · faith · education</small></div><span class="chip info">Available</span></header><p class="small">Pediatric clinic, church or kindergarten bridge partner.</p></article></div>`;
+}
+/* --- office staff --- */
+function desk() {
+    const s = corStats();
+    return `<h2>Front desk</h2><div class="grid3"><div class="tile ok"><span>Checked in</span><strong>${s.here} of ${S.children.length}</strong></div><div class="tile"><span>Tours this week</span><strong>${TOURS.length}</strong></div><div class="tile ${s.overdue.length ? 'bad' : ''}"><span>Past-due families</span><strong>${s.overdue.length}</strong></div></div>
+  <h3>Attendance by room</h3><table class="stack"><thead><tr><th>Room</th><th>Children in</th><th>Not here yet</th></tr></thead><tbody>${Object.keys(RATIO).map((r) => { const k = S.children.filter((c) => c.room === r); return k.length ? `<tr><td>${r}</td><td>${k.filter((c) => c.in).map((c) => esc(c.name)).join(', ') || '—'}</td><td>${k.filter((c) => !c.in).map((c) => esc(c.name)).join(', ') || '—'}</td></tr>` : ''; }).join('')}</tbody></table>
+  <h3>Pickup notes from CustodyStone</h3><ul class="checks">${S.children.filter((c) => c.custody).map((c) => `<li class="done"><b>${esc(c.name)}</b> · ${esc(c.custody)}</li>`).join('')}</ul>`;
+}
+function tours() {
+    return `<h2>Tours & enrollment</h2><table class="stack"><thead><tr><th>When</th><th>Family</th><th>Program</th><th>Status</th></tr></thead><tbody>${TOURS.map(([w, f, p, st]) => `<tr><td>${w}</td><td>${f}</td><td>${p}</td><td><span class="chip ${st === 'Confirmed' ? 'good' : 'warn'}">${st}</span></td></tr>`).join('')}</tbody></table>
+  <h3>Enrollment checklist for new families</h3><ul class="checks"><li class="done">Tour completed</li><li class="done">Enrollment agreement signed in portal</li><li>Immunization certificate uploaded</li><li>Photo consent choice recorded</li><li>CustodyStone schedule linked (if co-parenting)</li><li>Speyro.SCHOOL autopay set up</li></ul>`;
+}
+/* ---------- shop ---------- */
+function renderShop() {
+    $('#products').innerHTML = S.products.map((p) => `<article class="prod">${scene(p.scene, p.name)}<div><small>${p.cat}</small><strong>${p.name}</strong><span>${money(p.price)}</span><button class="btn sm" data-add="${p.id}">Add to cart</button></div></article>`).join('');
+    renderCart();
+}
+function renderCart() {
+    const lines = Object.entries(S.cart).filter(([, q]) => q > 0).map(([id, q]) => ({ p: S.products.find((x) => x.id === id), q }));
+    const total = lines.reduce((a, l) => a + l.p.price * l.q, 0);
+    $('#cartN').textContent = String(lines.reduce((a, l) => a + l.q, 0));
+    $('#cartBody').innerHTML = lines.length ? lines.map((l) => `<li><span>${l.p.name}</span><span class="qty"><button data-dec="${l.p.id}" aria-label="One fewer">−</button>${l.q}<button data-add="${l.p.id}" aria-label="One more">+</button></span><b>${money(l.p.price * l.q)}</b></li>`).join('') + `<li class="tot"><span>Total</span><b>${money(total)}</b></li>` : '<li class="empty">Your cart is empty.</li>';
+    store.set('cart', S.cart);
+}
+/* ---------- WisePIRIT assistant (answers from live portal data) ---------- */
+function wise(q) {
+    const t = q.toLowerCase(), s = corStats();
+    if (/(here|check|in today|attendance)/.test(t))
+        return `${s.here} of ${S.children.length} children are checked in. Not here yet: ${S.children.filter((c) => !c.in).map((c) => c.name).join(', ') || 'none'}.`;
+    if (/(owe|overdue|tuition|payment|money)/.test(t))
+        return s.overdue.length ? `Overdue: ${s.overdue.map((i) => `${i.family} ${money(i.amt)}`).join('; ')}. Collected ${money(s.collected)} of ${money(s.billed)}.` : 'No overdue tuition right now.';
+    if (/(background|finger|check)/.test(t))
+        return s.bgSoon.length ? `Needs action: ${s.bgSoon.map((x) => x.name).join(', ')}. Open Background checks to order renewals.` : 'All background checks are clear.';
+    if (/(cpe|training|hours)/.test(t))
+        return `Behind on CPE: ${s.cpeBehind.map((x) => `${x.name} (${x.cpe}/${CPE_GOAL})`).join(', ') || 'nobody'}.`;
+    if (/(pick|custody|handoff)/.test(t))
+        return S.children.filter((c) => c.custody).map((c) => `${c.name}: ${c.custody}`).join(' · ') || 'No custody notes today.';
+    if (/(speyro|autopay|payout)/.test(t))
+        return 'Speyro.SCHOOL: last payout $2,310.00 Monday; 1 failed card (Dana R.); 3 families on autopay.';
+    if (/(allerg|health|medic)/.test(t))
+        return 'Health details are protected. Open Health log and confirm it\'s you; the view will be recorded in the access log.';
+    if (/(ratio|room)/.test(t))
+        return Object.keys(RATIO).map((r) => `${r}: ${S.children.filter((c) => c.room === r && c.in).length} in (limit ${RATIO[r]}:1)`).join(' · ');
+    return 'Try: "who is checked in?", "who owes tuition?", "pickups today", "background checks due", "CPE hours", "Speyro payouts" or "room ratios".';
+}
+/* ---------- fun: crayon doodles + scribbled headings ---------- */
+const CRAYONS = ['#d83935', '#2a8fc4', '#e0a800', '#3b9a4c', '#7b4fb0', '#ff7a2f'];
+const DOODLES = [
+    'M36 6 L44 27 L66 27 L48 40 L55 62 L36 49 L17 62 L24 40 L6 27 L28 27 Z', // star
+    'M36 62 C10 44 4 28 14 18 C22 10 32 14 36 24 C40 14 50 10 58 18 C68 28 62 44 36 62 Z', // heart
+    'M36 36 m-6 0 a6 6 0 1 1 12 0 a12 12 0 1 1 -24 0 a18 18 0 1 1 36 0 a24 24 0 1 1 -48 0', // swirl
+    'M36 22 a14 14 0 1 0 0.1 0 M36 2 v10 M36 60 v10 M2 36 h10 M60 36 h10 M12 12 l7 7 M53 53 l7 7 M12 60 l7 -7 M53 19 l7 -7', // sun
+    'M8 40 q14 -26 28 0 t28 0', // wave
+];
+let dn = 0;
+function doodle(x, y) {
+    const layer = $('#doodles'), c = CRAYONS[dn % CRAYONS.length], d = DOODLES[Math.floor(Math.random() * DOODLES.length)];
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    el.setAttribute('viewBox', '0 0 72 72');
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.rotate = `${Math.round(Math.random() * 40 - 20)}deg`;
+    el.innerHTML = `<path d="${d}" stroke="${c}" pathLength="1"/>`;
+    layer.appendChild(el);
+    dn++;
+    setTimeout(() => el.remove(), 2300);
+}
+document.addEventListener('pointerdown', (e) => {
+    if (current === 'portal' || reduced)
+        return;
+    const t = e.target;
+    if (t.closest('a,button,input,textarea,select,label,form,#wise,#cart,dialog,.top,#beacon'))
+        return;
+    doodle(e.pageX, e.pageY);
+});
+$$('.page h1').forEach((h1) => h1.insertAdjacentHTML('beforeend', '<svg class="scrib" viewBox="0 0 280 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C40 4 70 16 110 9 S180 4 215 11 S262 13 276 7"/></svg>'));
+/* ---------- hero fact bubbles ---------- */
+const FACTS = {
+    dhr: ['Licensed and inspected', `<h4>Safe, licensed care</h4><ul><li>Licensed by the Alabama Department of Human Resources.</li><li>Inspected every year by the Jefferson County Health Department.</li><li>Caring for Bessemer families since October 2014.</li></ul><p><a href="https://dhr.alabama.gov">Alabama DHR</a></p>`],
+    abeka: ['Our curriculum', `<h4>Abeka curriculum</h4><ul><li>Lighthouse teaches with Abeka, a Christian early-learning curriculum.</li><li>Our teaching exceeds the Alabama Standards for Early Learning and Development.</li><li>Children learn through play, with an emphasis on social skills and a lifelong love of learning.</li></ul><p><a href="https://www.abeka.com">abeka.com</a> · <a href="#programs" data-close>See our programs</a></p>`],
+    award: ['Award winner', `<h4>Best child care in Bessemer</h4><ul><li>Named the best child care in Bessemer by the Quality Business Awards in 2024.</li><li>Earned an overall quality score above 95%.</li></ul>`],
+    reviews: ['What families say', `<h4>Loved by local families</h4><ul><li>5 stars on Google.</li><li>4.6 stars on Facebook.</li><li>Parents mention the family atmosphere, Christian values, and kindergarten readiness.</li></ul><p><a href="https://www.facebook.com/LighthouseChildDevelopementCenter">Read reviews on Facebook</a></p>`],
+};
+/* ---------- events ---------- */
+function modal(title, body) { $('#mTitle').textContent = title; $('#mBody').innerHTML = body; $('#modal').showModal(); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2600); }
+document.addEventListener('click', (e) => {
+    const b = e.target.closest('button,[data-close]');
+    if (!b)
+        return;
+    const d = b.dataset;
+    if (d.fact) {
+        const f = FACTS[d.fact];
+        modal(f[0], `<div class="factm">${f[1]}<p class="row"><a class="btn" href="#enroll" data-close>Schedule a tour</a></p></div>`);
+        return;
+    }
+    if (d.role) {
+        S.role = d.role;
+        S.tab = '';
+        S.phiUnlocked = false;
+        store.set('role', S.role);
+        renderPortal();
+        return;
+    }
+    if (d.tab) {
+        S.tab = d.tab;
+        renderPortal();
+        $('#view').focus();
+        return;
+    }
+    if (d.kid) {
+        const c = S.children.find((x) => x.id === d.kid);
+        c.in = !c.in;
+        c.time = c.in ? now() : undefined;
+        log(`${c.in ? 'Checked in' : 'Checked out'} ${c.name}`);
+        renderPortal();
+        toast(`${c.name} ${c.in ? 'checked in' : 'checked out'} · family notified`);
+        return;
+    }
+    if (d.like) {
+        const p = S.posts.find((x) => x.id === +d.like);
+        p.likes++;
+        renderPortal();
+        return;
+    }
+    if (d.pay) {
+        modal('Pay ' + d.pay, `<p>Speyro.SCHOOL secure checkout opens here in production. This preview marks the invoice paid on this screen only.</p><button class="btn" data-confirmpay="${d.pay}">Mark paid (preview)</button>`);
+        return;
+    }
+    if (d.confirmpay) {
+        S.invoices.find((i) => i.id === d.confirmpay).paid = true;
+        log('Payment recorded ' + d.confirmpay);
+        $('#modal').close();
+        renderPortal();
+        toast('Payment recorded');
+        return;
+    }
+    if (b.id === 'unlock') {
+        S.phiUnlocked = true;
+        log('Opened health records');
+        renderPortal();
+        return;
+    }
+    if (d.course) {
+        S.staff[0].cpe = Math.min(CPE_GOAL * 2, S.staff[0].cpe + COURSES[+d.course][1]);
+        b.textContent = 'Logged';
+        b.setAttribute('disabled', '');
+        renderPortal();
+        toast('Hours logged · awaiting director approval');
+        return;
+    }
+    if (d.term) {
+        const p = S.staff.find((x) => x.id === d.term);
+        p.status = 'offboarding';
+        p.steps = {};
+        log('Started termination · ' + p.name);
+        renderPortal();
+        return;
+    }
+    if (d.finish) {
+        const p = S.staff.find((x) => x.id === d.finish);
+        if (p.status === 'onboarding') {
+            p.status = 'active';
+            p.bg = 'clear';
+            p.bgExp = plusDays(365 * 3);
+        }
+        else {
+            S.staff = S.staff.filter((x) => x !== p);
+        }
+        log('Closed workflow · ' + p.name);
+        renderPortal();
+        return;
+    }
+    if (d.order) {
+        const p = S.staff.find((x) => x.id === d.order);
+        p.bg = 'pending';
+        log('Ordered background check · ' + p.name);
+        renderPortal();
+        toast('Renewal requested · vendor connects at launch');
+        return;
+    }
+    if (d.remind) {
+        log('Queued reminder ' + d.remind);
+        toast('Reminder queued · sends when messaging is connected');
+        return;
+    }
+    if (d.add) {
+        S.cart[d.add] = (S.cart[d.add] || 0) + 1;
+        renderCart();
+        toast('Added to cart');
+        return;
+    }
+    if (d.dec) {
+        S.cart[d.dec] = Math.max(0, (S.cart[d.dec] || 0) - 1);
+        renderCart();
+        return;
+    }
+    if (b.id === 'cartBtn' || b.id === 'cartClose') {
+        $('#cart').classList.toggle('open');
+        return;
+    }
+    if (b.id === 'checkout') {
+        modal('Checkout', '<p>Store checkout runs through Speyro.SCHOOL at launch, on the same family account as tuition. Your cart is saved on this device.</p>');
+        return;
+    }
+    if (b.id === 'menuBtn') {
+        $('#menu').classList.toggle('open');
+        return;
+    }
+    if (b.id === 'wiseBtn') {
+        $('#wise').classList.toggle('open');
+        $('#wq').focus();
+        return;
+    }
+    if ('close' in d) {
+        $('#modal').close();
+        return;
+    }
+    if (d.copy) {
+        navigator.clipboard?.writeText($(d.copy).innerText).then(() => toast('Copied'), () => toast('Select the text to copy'));
+    }
+});
+document.addEventListener('change', (e) => {
+    const i = e.target;
+    if (i.dataset.step) {
+        const [id, k] = i.dataset.step.split(':');
+        const p = S.staff.find((x) => x.id === id);
+        p.steps[k] = i.checked;
+        renderPortal();
+    }
+});
+document.addEventListener('submit', (e) => {
+    const f = e.target;
+    e.preventDefault();
+    if (f.id === 'send') {
+        const inp = $('#msg');
+        if (!inp.value.trim())
+            return;
+        S.msgs.push({ id: Date.now(), thread: S.msgs[0].thread, from: 'You', text: inp.value.trim(), at: now(), mine: true });
+        renderPortal();
+    }
+    if (f.id === 'newpost') {
+        const kids = $$('input[type=checkbox]:checked', f).map((x) => x.value);
+        S.posts.unshift({ id: Date.now(), by: 'Ms. Carter', room: 'Pre-K3', text: $('#ptext').value, at: now(), scene: S.posts.length, kids, likes: 0 });
+        log('Posted class update');
+        renderPortal();
+        toast('Shared with Pre-K3 families');
+    }
+    if (f.id === 'hire') {
+        const n = $('#hname').value.trim();
+        S.staff.push({ id: 's' + Date.now(), name: n, title: 'New hire', room: 'Unassigned', bgExp: '', bg: 'pending', cpe: 0, status: 'onboarding', steps: {} });
+        log('Started onboarding · ' + n);
+        renderPortal();
+    }
+    if (f.id === 'wiseF') {
+        const q = $('#wq');
+        if (!q.value.trim())
+            return;
+        const out = $('#wout');
+        out.insertAdjacentHTML('beforeend', `<p class="me">${esc(q.value)}</p><p>${esc(wise(q.value))}</p>`);
+        out.scrollTop = out.scrollHeight;
+        q.value = '';
+    }
+    if (f.dataset.form) {
+        f.reset();
+        f.insertAdjacentHTML('afterend', `<p class="saved">Thanks! Saved on this device. At launch this goes straight to the center's inbox; for now call <a href="tel:2054342954">205-434-2954</a>.</p>`);
+    }
+});
+addEventListener('hashchange', go);
+go();
+
+const P=[['Infants I','Nursery and young infants · 6:30 AM–5:30 PM','Gentle routines, tummy time, songs and safe sleep.'],['Infants II','Older infants · 7:00 AM–5:30 PM','First words, sensory play and early motor skills.'],['Wobblers','New walkers','Exploring, stacking, music and outdoor time.'],['Pre-K2','Two-year-olds','Colors, shapes, Bible stories and social play.'],['Pre-K3','Three-year-olds','Abeka phonics, numbers and learning centers.'],['Pre-K4','Four-year-olds','Kindergarten readiness: reading, writing and math.']];
+document.getElementById('progs').innerHTML=P.map((p,i)=>`<article>${scene(i,p[0])}<div><b>${p[0]}</b><p style="margin:2px 0;color:var(--mute);font-weight:800">${p[1]}</p><p style="margin:0">${p[2]}</p></div></article>`).join('');
+renderCart();
+}
+</script>
+</body>
+</html>
