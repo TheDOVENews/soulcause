@@ -4,5 +4,6 @@
   "version": "0.1.0",
   "description": "SoulCause.com — website and welcome flow",
   "type": "module",
+  "scripts": { "test": "node --test" },
   "engines": { "node": ">=20" }
 }

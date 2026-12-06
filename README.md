@@ -32,6 +32,19 @@ A static site (HTML, CSS, vanilla JavaScript) with two small Vercel functions an
 
 - `SUPABASE_URL`
 - `SUPABASE_PUBLISHABLE_KEY`
+- `CORMATTER_API_KEY` (optional): the workspace key from Connect a site on app.cormatter.io. Server side only; never in a page or in this repository.
+
+## CORmatter connection
+
+The site reports to its CORfocus workspace (dashboard name OUTWARD) through `api/_lib/cormatter.mjs`.
+
+| Path | Purpose |
+|---|---|
+| `api/cormatter/health.js` | Answers the "Test connection" check in Connect a site |
+| `api/cormatter/brand.js` | Dashboard name, colors and logo set in the workspace |
+| `api/_lib/cormatter-summary.mjs` | After a form is saved to Supabase, sends a summary record to the Lead generation CORplug |
+
+Summaries only: role, region, attendance band and yes/no flags. Names, emails, phone numbers, church names, messages and prayer requests stay in the SoulCause database. Without `CORMATTER_API_KEY` every form works exactly as before and nothing is sent. Run `npm test` to check the rule.
 
 ## Before launch
 

@@ -1,6 +1,8 @@
 // Saves a welcome-form submission (name, email, prayer request) to Supabase.
 // Requires SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in the Vercel project settings.
 // The database only allows inserts from this key; nobody can read the table with it.
+import { sendSummary } from './_lib/cormatter-summary.mjs';
+
 const ROLES = new Set(['pastor', 'member', 'ministry', 'exploring']);
 const CONTINENTS = new Set(['na', 'sa', 'eu', 'af', 'as', 'oc']);
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '') || null;
@@ -34,5 +36,7 @@ export default async function handler(req, res) {
     body: JSON.stringify(row)
   });
   if (!r.ok) return res.status(502).json({ error: 'Could not save' });
+  // Summary only to the CORfocus dashboard: no name, email or prayer text. Skipped when CORMATTER_API_KEY is not set.
+  await sendSummary('welcome-form', { page: '/', role: row.role, continent: row.continent, country: row.country, wants_updates: row.wants_updates, has_prayer_request: !!row.prayer_request });
   return res.status(201).json({ ok: true });
 }
