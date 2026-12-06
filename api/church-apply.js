@@ -1,5 +1,7 @@
 // Outward church application (soulcause.com/danny-duvall/home#apply) -> Supabase church_applications.
 // Uses the publishable key; the table only allows inserts from it.
+import { sendSummary } from './_lib/cormatter-summary.mjs';
+
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '') || null;
 const SIZES = new Set(['under-100', '100-300', '300-1000', '1000-plus']);
 
@@ -25,5 +27,7 @@ export default async function handler(req, res) {
     body: JSON.stringify(row)
   });
   if (!r.ok) return res.status(502).json({ error: 'Could not save your application. Please try again.' });
+  // Summary only to the CORfocus dashboard: no church, pastor, contact details or message. Skipped when CORMATTER_API_KEY is not set.
+  await sendSummary('church-application', { page: '/danny-duvall/home', attendance: row.attendance, state: row.state, country: row.country, has_message: !!row.message, heard_from_given: !!row.heard_from });
   return res.status(201).json({ ok: true });
 }
