@@ -122,9 +122,10 @@ async function groups(req, res, op, b) {
   const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), dev = String(b.dev || ''), camp = parseInt(b.camp, 10), kind = String(b.kind || '');
   if (op === 'make') {
     if (limited('mk:' + ip(req), 6, 3600e3)) return res.status(429).json({ error: 'Please try again later.' });
-    const name = clip(b.name, 60), want = (process.env.CLIMB_KEY_SHA256 || '').toLowerCase();
+    const name = clip(b.name, 60), boss = (process.env.CLIMB_TEACH_SHA256 || '').toLowerCase();
     if (!name) return res.status(400).json({ error: 'Give your group a name.' });
-    if (!want || sha(String(b.key || '').replace(/\s+/g, '').toLowerCase()) !== want) return res.status(401).json({ error: 'That access key didn’t match.' });
+    if (!boss || sha(String(b.key || '').replace(/\s+/g, '').toLowerCase()) !== boss) return res.status(401).json({ error: 'That isn’t the instructor key. Ask whoever set up the climb for it.' });
+    res.setHeader('Set-Cookie', `climb_teach=${sha(boss + ':climb-teach-v1')}; Path=/climb; Max-Age=7776000; HttpOnly; Secure; SameSite=Lax`);
     const c = rnd(6), lk = rnd(10); await put(`climb/g/${c}.json`, JSON.stringify({ name, leader: sha(lk), at: new Date().toISOString() }), J);
     return res.status(201).json({ code: c, leaderKey: lk, name });
   }
@@ -188,6 +189,7 @@ export default async function handler(req, res) {
   const want = (process.env.CLIMB_KEY_SHA256 || '').toLowerCase(), pass = /(?:^|;\s*)climb_pass=([^;]+)/.exec(req.headers.cookie || '');
   if (!want && process.env.VERCEL) return res.status(503).json({ error: 'Not available right now.' });
   if (want && (!pass || pass[1] !== sha(want + ':climb-v1'))) return res.status(401).json({ error: 'Open The Rescue Climb with your access key first.' });
+  const boss = (process.env.CLIMB_TEACH_SHA256 || '').toLowerCase(), badge = /(?:^|;\s*)climb_teach=([^;]+)/.exec(req.headers.cookie || ''), teacher = Boolean(boss && badge && badge[1] === sha(boss + ':climb-teach-v1'));
   const op = String(req.query.op || '');
   try {
     if (op === 't' && req.method === 'GET') return await translate(req, res);
@@ -199,7 +201,7 @@ export default async function handler(req, res) {
     try { if (new URL(req.headers.origin || req.headers.referer || '').host !== req.headers.host) return res.status(403).json({ error: 'Not allowed' }); } catch { return res.status(403).json({ error: 'Not allowed' }); }
     if (op === 'ask') return await ask(req, res, b);
     if (op === 'meet') return await meet(req, res, b); if (op === 'heart') return await heart(req, res, b); if (op === 'voice') return await voice(req, res, b);
-    if (op === 'roster') return res.status(200).json({ people: PEOPLE.map(roster) }); // the instructor page
+    if (op === 'roster') return !teacher ? res.status(403).json({ error: 'This part is for instructors. Open the instructor version with your instructor key.' }) : res.status(200).json({ people: PEOPLE.map(roster) }); // the instructor page
     if (['make', 'join', 'list', 'add', 'mod', 'tally', 'lead', 'where'].includes(op)) return await groups(req, res, op, b);
     return res.status(404).json({ error: 'Not found' });
   } catch (e) { console.error('climb', op, e?.message); return res.status(502).json({ error: 'Not available right now. Please try again.' }); }

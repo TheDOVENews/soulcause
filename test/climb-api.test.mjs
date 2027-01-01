@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import crypto from 'node:crypto';
-const KEY = 'godisgood33', want = crypto.createHash('sha256').update(KEY).digest('hex'); process.env.CLIMB_KEY_SHA256 = want; process.env.BLOB_READ_WRITE_TOKEN = 'test';
+const KEY = 'godisgood33', want = crypto.createHash('sha256').update(KEY).digest('hex'); process.env.CLIMB_KEY_SHA256 = want; process.env.BLOB_READ_WRITE_TOKEN = 'test'; process.env.CLIMB_TEACH_SHA256 = crypto.createHash('sha256').update('teachkey2').digest('hex');
 const pass = crypto.createHash('sha256').update(want + ':climb-v1').digest('hex');
 const { default: handler, store } = await import('../api/climb.js');
 const mem = new Map();
@@ -14,7 +14,8 @@ test('no pass, no entry', async () => { assert.equal((await call('list', {}, { n
 test('other sites cannot post', async () => { assert.equal((await call('join', { code: 'ABCDEF', dev: A }, { origin: 'https://evil.example' })).code, 403); });
 test('a group: make, join, notes, photos wait for the leader', async () => {
   assert.notEqual((await call('make', { name: 'First Church', key: 'wrong', dev: A })).code, 200);
-  const m = await call('make', { name: 'First Church', key: 'GodIsGood33', dev: A }); assert.equal(m.code, 201, JSON.stringify(m.body)); const { code, leaderKey } = m.body; assert.match(code, /^[A-HJ-NP-Z2-9]{6}$/);
+  assert.equal((await call('make', { name: 'First Church', key: 'GodIsGood33', dev: A })).code, 401, 'students cannot start a group');
+  const m = await call('make', { name: 'First Church', key: 'Teach Key2', dev: A }); assert.match(m.h['Set-Cookie'], /^climb_teach=/); assert.equal(m.code, 201, JSON.stringify(m.body)); const { code, leaderKey } = m.body; assert.match(code, /^[A-HJ-NP-Z2-9]{6}$/);
   assert.notEqual((await call('join', { code: 'ZZZZZZ', dev: B })).code, 200);
   const j = await call('join', { code, dev: B }); assert.equal(j.body.name, 'First Church'); assert.equal(j.body.leader, false);
   assert.equal((await call('join', { code, dev: A, lk: leaderKey })).body.leader, true);
@@ -45,13 +46,14 @@ test('the people: hidden until a real try, held to their own pace, and never giv
   const { PEOPLE, open, character } = await import('../api/_climb-people.js'); const { default: H } = await import('../api/climb.js');
   assert.equal(PEOPLE.length, 24); for (let c = 0; c < 6; c++) assert.equal(PEOPLE.filter((p) => p.camp === c).length, 4);
   for (const p of PEOPLE) { assert.deepEqual(Object.keys(open(p)), ['id', 'camp', 'look']); assert.ok(!/gay|muslim|catholic|atheist|jewish|cancer|latter/i.test(p.look), p.id); assert.ok(p.age >= 18, p.id); assert.ok(character(p).includes(p.hidden)); }
-  const keep = globalThis.fetch, key = process.env.AI_GATEWAY_API_KEY; process.env.AI_GATEWAY_API_KEY = 'x'; let sent = null, reply = {}; globalThis.fetch = async (u, o) => { sent = JSON.parse(o.body); return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify(reply) } }] }) }; };
-  const call = async (op, body) => { const r = { code: 0, h: {}, setHeader(k, v) { this.h[k] = v; }, status(c) { this.code = c; return this; }, json(j) { this.j = j; return this; }, end() { return this; } }; const want = (process.env.CLIMB_KEY_SHA256 || '').toLowerCase(); await H({ method: 'POST', query: { op }, headers: { host: 'x.test', origin: 'https://x.test', cookie: want ? 'climb_pass=' + (await import('node:crypto')).createHash('sha256').update(want + ':climb-v1').digest('hex') : '' }, body }, r); return r; };
+  const keep = globalThis.fetch, key = process.env.AI_GATEWAY_API_KEY; process.env.AI_GATEWAY_API_KEY = 'x'; let sent = null, reply = {}, badge = ''; globalThis.fetch = async (u, o) => { sent = JSON.parse(o.body); return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: JSON.stringify(reply) } }] }) }; };
+  const call = async (op, body) => { const r = { code: 0, h: {}, setHeader(k, v) { this.h[k] = v; }, status(c) { this.code = c; return this; }, json(j) { this.j = j; return this; }, end() { return this; } }; const want = (process.env.CLIMB_KEY_SHA256 || '').toLowerCase(); await H({ method: 'POST', query: { op }, headers: { host: 'x.test', origin: 'https://x.test', cookie: want ? 'climb_pass=' + (await import('node:crypto')).createHash('sha256').update(want + ':climb-v1').digest('hex') + badge : '' }, body }, r); return r; };
   reply = { say: 'Hey.', cue: 'Marcus looks at the fire.', mood: 'guarded', open: 99, named: false, leave: true, care: false };
   let r = await call('meet', { id: 'marcus', q: 'Hi', history: [], dev: 'abcdefabcdefabcdef12' }); assert.equal(r.code, 200); assert.ok(r.j.open <= 27, 'trust is earned a little at a time'); assert.equal(r.j.leave, false, 'nobody leaves over one clumsy line'); assert.ok(!r.j.cue.includes('Marcus')); assert.equal(r.j.name, ''); assert.ok(sent.messages[0].content.includes('Keisha'));
   assert.ok(!JSON.stringify(r.j).includes('pantry'));
   const h = [{ role: 'user', content: 'a' }, { role: 'assistant', content: 'b' }]; r = await call('heart', { id: 'marcus', history: h }); assert.equal(r.code, 409);
   reply = { landed: 'x', missed: 'y', better: 'z', next: 'w' }; r = await call('heart', { id: 'marcus', history: [...h, ...h, ...h] }); assert.equal(r.code, 200); assert.equal(r.j.person.name, 'Marcus'); assert.ok(!('teach' in r.j.person)); assert.equal(r.j.word.better, 'z');
-  r = await call('roster', {}); assert.equal(r.j.people.length, 24); assert.ok(r.j.people[0].teach); r = await call('meet', { id: 'nobody', q: 'Hi' }); assert.equal(r.code, 400);
+  r = await call('roster', {}); assert.equal(r.code, 403); assert.ok(!r.j.people, 'students never get the stories');
+  const { createHash } = await import('node:crypto'); badge = '; climb_teach=' + createHash('sha256').update(process.env.CLIMB_TEACH_SHA256 + ':climb-teach-v1').digest('hex'); r = await call('roster', {}); assert.equal(r.j.people.length, 24); assert.ok(r.j.people[0].teach); r = await call('meet', { id: 'nobody', q: 'Hi' }); assert.equal(r.code, 400);
   globalThis.fetch = keep; if (key === undefined) delete process.env.AI_GATEWAY_API_KEY; else process.env.AI_GATEWAY_API_KEY = key;
 });
