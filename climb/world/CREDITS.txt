@@ -4,3 +4,4 @@ Scanned objects, surfaces and skies: Poly Haven and ambientCG, released under CC
 Deer: OpenGameArt, released under CC0.
 Cabins, mountains, sheep, birds, tools, signs, books and all baked light: made for The Rescue Climb.
 No credit is required by CC0. We give it gladly.
+Sounds (fire, wind, birds, crickets, sheep, owls, footsteps): OpenGameArt, Freesound and Kenney, released under CC0.

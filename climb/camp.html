@@ -9,11 +9,11 @@
 <link rel="icon" href="/climb/img/icon.png" type="image/png"><link rel="apple-touch-icon" href="/climb/img/touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/climb/camp.css?v=5">
+<link rel="stylesheet" href="/climb/camp.css?v=7">
 </head>
 <body>
 <canvas id="world" aria-label="The camp. Use the Stops bar or the Menu to reach everything here."></canvas>
-<div id="veil"><div><img src="/climb/img/wheat.png" alt="" width="40" height="58"><p id="veilT">The Rescue Climb</p><span class="bar"><i id="veilB"></i></span></div></div>
+<div id="veil"><div><img src="/climb/img/wheat.png" alt="" width="40" height="58"><p id="veilT">The Rescue Climb</p><span class="vb"><i id="veilB"></i></span><small id="veilN" aria-live="polite"></small><button id="veilR" class="btn red" type="button" hidden>Try again</button></div></div>
 <header class="hud top">
   <a class="chip" href="/climb" aria-label="Back to the mountain" data-ta="Back to the mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
   <button class="chip name" type="button" id="where"><b id="campN"></b><small id="campP"></small></button>
@@ -31,6 +31,6 @@
 </footer>
 <div id="dialogs"></div>
 <audio id="player" preload="none"></audio>
-<script type="module" src="/climb/camp.js?v=5"></script>
+<script type="module" src="/climb/camp.js?v=7"></script>
 </body>
 </html>
