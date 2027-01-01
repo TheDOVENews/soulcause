@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>The Rescue Climb: the camps | OutwardNow</title>
+<meta name="description" content="Walk into each camp. Pick things up, pack what matters and leave the rest behind.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0B0D16">
+<link rel="icon" href="/climb/img/icon.png" type="image/png"><link rel="apple-touch-icon" href="/climb/img/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/climb/camp.css?v=1">
+</head>
+<body>
+<canvas id="world" aria-label="The camp. Use the Stops bar or the Menu to reach everything here."></canvas>
+<div id="veil"><div><img src="/climb/img/wheat.png" alt="" width="40" height="58"><p id="veilT">The Rescue Climb</p></div></div>
+<header class="hud top">
+  <a class="chip" href="/climb" aria-label="Back to the mountain" data-ta="Back to the mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <button class="chip name" type="button" id="where"><b id="campN"></b><small id="campP"></small></button>
+  <span class="grow"></span>
+  <button class="chip" type="button" id="bGuide" data-t="Guide"></button>
+  <button class="chip" type="button" id="bPack"><span data-t="Pack"></span> <b id="packN">0</b></button>
+  <button class="chip" type="button" id="bMenu" data-t="Menu"></button>
+</header>
+<div class="hud say" id="say" role="status" aria-live="polite" hidden><p id="sayT"></p><button type="button" id="sayX" data-ta="Stop talking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="hud toast" id="toast" role="status" hidden></div>
+<footer class="hud bottom">
+  <button class="chip" type="button" id="bDoor"></button>
+  <div class="stops"><button class="chip round" type="button" id="sPrev" data-ta="Last stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="chip stop" type="button" id="sGo"><small id="sN"></small><b id="sT"></b></button><button class="chip round red" type="button" id="sNext" data-ta="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <button class="chip" type="button" id="bMusic" data-t="Music"></button>
+</footer>
+<div id="dialogs"></div>
+<audio id="player" preload="none"></audio>
+<script type="module" src="/climb/camp.js?v=1"></script>
+</body>
+</html>

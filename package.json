@@ -2,8 +2,15 @@
   "name": "soulcause",
   "private": true,
   "version": "0.1.0",
-  "description": "SoulCause.com — website and welcome flow",
+  "description": "SoulCause.com \u2014 website and welcome flow",
   "type": "module",
-  "scripts": { "test": "node --test" },
-  "engines": { "node": ">=20" }
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.1"
+  }
 }

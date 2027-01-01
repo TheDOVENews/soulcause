@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!climb/).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -46,6 +46,18 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=(), xr-spatial-tracking=(self)"
         }
       ]
     },
@@ -113,9 +125,17 @@
     },
     "api/voice.mjs": {
       "maxDuration": 30
+    },
+    "api/climb.js": {
+      "maxDuration": 60,
+      "includeFiles": "climb/{strings,world}.json"
     }
   },
   "rewrites": [
+    {
+      "source": "/climb/api/:op",
+      "destination": "/api/climb?op=:op"
+    },
     {
       "source": "/:path*",
       "has": [
