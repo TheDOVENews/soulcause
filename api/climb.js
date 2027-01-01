@@ -98,10 +98,17 @@ async function groups(req, res, op, b) {
     return res.status(201).json({ code: c, leaderKey: lk, name });
   }
   if (!CODE.test(code)) return res.status(400).json({ error: 'Check the group code.' });
-  if (limited('g:' + ip(req), 240, 600e3)) return res.status(429).json({ error: 'Please slow down a little.' });
+  // A whole class can share one church wifi address, so the limit is for each device, with a high ceiling for the address.
+  if (limited('g:' + ip(req) + dev.slice(0, 40), 300, 600e3) || limited('gi:' + ip(req), 9000, 600e3)) return res.status(429).json({ error: 'Please slow down a little.' });
+  if (op === 'where') return res.status(200).json((await read(`climb/l/${code}.json`)) || {}); // where the leader has the group
   const g = await group(code); if (!g) return res.status(404).json({ error: 'We couldn’t find that group. Check the code with your leader.' });
   const isLeader = !!b.lk && sha(String(b.lk).toUpperCase().replace(/[^A-Z0-9]/g, '')) === g.leader;
   if (op === 'join') return res.status(200).json({ name: g.name, leader: isLeader });
+  if (op === 'lead') { // the leader moves the group forward (a stop) or upward (a camp)
+    if (!isLeader) return res.status(401).json({ error: 'That leader key didn’t match.' });
+    const stop = parseInt(b.stop, 10); if (!(camp >= 0 && camp < 6) || !(stop >= 0 && stop < 20)) return res.status(400).json({ error: 'Bad request' });
+    const v = { camp, stop, open: !!b.open, on: b.on !== false, at: Date.now() }; await put(`climb/l/${code}.json`, JSON.stringify(v), J); return res.status(200).json(v);
+  }
   if (!(camp >= 0 && camp < 6)) return res.status(400).json({ error: 'Bad request' });
 
   if (op === 'tally') { // one choice for each device, changeable
@@ -159,7 +166,7 @@ export default async function handler(req, res) {
     let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } } b = b || {};
     try { if (new URL(req.headers.origin || req.headers.referer || '').host !== req.headers.host) return res.status(403).json({ error: 'Not allowed' }); } catch { return res.status(403).json({ error: 'Not allowed' }); }
     if (op === 'ask') return await ask(req, res, b);
-    if (['make', 'join', 'list', 'add', 'mod', 'tally'].includes(op)) return await groups(req, res, op, b);
+    if (['make', 'join', 'list', 'add', 'mod', 'tally', 'lead', 'where'].includes(op)) return await groups(req, res, op, b);
     return res.status(404).json({ error: 'Not found' });
   } catch (e) { console.error('climb', op, e?.message); return res.status(502).json({ error: 'Not available right now. Please try again.' }); }
 }

@@ -9,7 +9,7 @@
 <link rel="icon" href="/climb/img/icon.png" type="image/png"><link rel="apple-touch-icon" href="/climb/img/touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/climb/camp.css?v=1">
+<link rel="stylesheet" href="/climb/camp.css?v=4">
 </head>
 <body>
 <canvas id="world" aria-label="The camp. Use the Stops bar or the Menu to reach everything here."></canvas>
@@ -18,7 +18,7 @@
   <a class="chip" href="/climb" aria-label="Back to the mountain" data-ta="Back to the mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
   <button class="chip name" type="button" id="where"><b id="campN"></b><small id="campP"></small></button>
   <span class="grow"></span>
-  <button class="chip" type="button" id="bGuide" data-t="Guide"></button>
+  <button class="chip red" id="bLead" type="button" hidden data-t="Lead">Lead</button><button class="chip" id="bVR" type="button" hidden>VR</button><button class="chip" type="button" id="bGuide" data-t="Guide"></button>
   <button class="chip" type="button" id="bPack"><span data-t="Pack"></span> <b id="packN">0</b></button>
   <button class="chip" type="button" id="bMenu" data-t="Menu"></button>
 </header>
@@ -31,6 +31,6 @@
 </footer>
 <div id="dialogs"></div>
 <audio id="player" preload="none"></audio>
-<script type="module" src="/climb/camp.js?v=1"></script>
+<script type="module" src="/climb/camp.js?v=4"></script>
 </body>
 </html>

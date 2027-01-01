@@ -33,6 +33,10 @@ test('a group: make, join, notes, photos wait for the leader', async () => {
   assert.equal((await call('mod', { code, dev: A, lk: leaderKey, camp: 0, kind: 'wall', id, set: 'gone' })).code, 200);
   assert.equal((await call('list', { code, dev: B, camp: 0, kind: 'wall' })).body.posts.length, 0);
   assert.notEqual((await call('add', { code, dev: B, camp: 0, kind: 'wall', photo: 'data:text/html;base64,PGI+' })).code, 200);
+  assert.deepEqual((await call('where', { code, dev: B })).body, {});
+  assert.equal((await call('lead', { code, dev: B, camp: 2, stop: 3 })).code, 401);
+  assert.equal((await call('lead', { code, dev: A, lk: leaderKey, camp: 2, stop: 3, open: true })).code, 200);
+  const w = (await call('where', { code, dev: B })).body; assert.equal(w.camp, 2); assert.equal(w.stop, 3); assert.equal(w.open, true);
   let t = await call('tally', { code, dev: A, camp: 0, opt: 1 }); assert.equal(t.body.counts[1], 1); t = await call('tally', { code, dev: B, camp: 0, opt: 1 }); assert.equal(t.body.counts[1], 2);
   t = await call('tally', { code, dev: B, camp: 0, opt: 0 }); assert.equal(t.body.counts[1], 1); assert.equal(t.body.counts[0], 1); assert.equal(t.body.mine, 0);
 });
