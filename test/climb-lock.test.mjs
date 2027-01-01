@@ -1,0 +1,13 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import middleware from '../middleware.js';
+process.env.CLIMB_KEY_SHA256 = createHash('sha256').update('testkey1').digest('hex');
+const at = (p, o = {}) => middleware(new Request('https://soulcause.com' + p, o));
+const post = (key, next = '/climb/teach') => at('/climb/unlock', { method: 'POST', body: new URLSearchParams({ key, next }) });
+test('everything under /climb is locked', async () => { for (const p of ['/climb', '/climb/', '/climb/teach', '/climb/teach.html', '/climb/climb.js', '/climb/teach.js', '/climb/leader-guide.pdf', '/climb/summit-swell.m4a', '/climb/img/C1.webp']) assert.equal((await at(p))?.status, 401, p); });
+test('only the share picture and icons are open', async () => { assert.equal(await at('/climb/img/og.jpg'), undefined); });
+test('the key opens it, whatever the capitals or spaces', async () => { for (const k of ['TestKey1', ' testkey1 ', 'TESTKEY1']) { const r = await post(k); assert.equal(r.status, 303); assert.equal(r.headers.get('location'), '/climb/teach'); const c = r.headers.get('set-cookie').split(';')[0]; assert.equal(await at('/climb/leader-guide.pdf', { headers: { cookie: c } }), undefined); } });
+test('a wrong key, a forged pass and an outside address do not', async () => { assert.equal((await post('nope')).status, 401); assert.equal((await at('/climb', { headers: { cookie: 'climb_pass=x' } })).status, 401); assert.equal((await post('testkey1', 'https://evil.example')).headers.get('location'), '/climb'); });
+test('link previews get a card, never the page', async () => { const r = await at('/climb', { headers: { 'user-agent': 'facebookexternalhit/1.1' } }), t = await r.text(); assert.equal(r.status, 200); assert.ok(t.includes('og.jpg') && !t.includes('Begin Base Camp')); });
+test('OUTWARD keeps its own lock', async () => { assert.equal((await at('/outward')).status, 503); });

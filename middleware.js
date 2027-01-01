@@ -5,7 +5,8 @@
  * Behind the lock, every person still signs in with their own email (Supabase Auth),
  * and the database decides what each role may see.
  */
-export const config = { matcher: ['/outward', '/outward/:path*'] };
+import { climbLock } from './climb-lock.js';
+export const config = { matcher: ['/outward', '/outward/:path*', '/climb', '/climb/:path*'] };
 
 const COOKIE = 'ow_pass';
 const STORAGE_KEY = 'sb-orhmsmxnfokupmtctueu-auth-token';
@@ -56,6 +57,7 @@ function shareCard(path) {
 
 export default async function middleware(req) {
   const url = new URL(req.url);
+  if (url.pathname === '/climb' || url.pathname.startsWith('/climb/')) return climbLock(req, url);
   if (req.method === 'GET' && BOTS.test(req.headers.get('user-agent') || '')) {
     return new Response(shareCard(url.pathname), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex' } });
   }
