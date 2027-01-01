@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import * as blob from '@vercel/blob';
 export const store = { put: blob.put, list: blob.list, get: blob.get, del: blob.del }; // tests swap these
 const put = (...a) => store.put(...a), list = (...a) => store.list(...a), get = (...a) => store.get(...a), del = (...a) => store.del(...a);
+import { byId, reveal, roster, PEOPLE, character, coach } from './_climb-people.js';
 export const config = { maxDuration: 60 };
 
 const GW = 'https://ai-gateway.vercel.sh';
@@ -58,7 +59,7 @@ async function translate(req, res) {
 
 /* ---------- the guide ---------- */
 async function ask(req, res, b) {
-  if (limited('ask:' + ip(req), 30, 10 * 60e3)) return res.status(429).json({ error: 'Let’s take a short breather. Try again in a few minutes.' });
+  if (busy(req, b, 'ask', 30)) return res.status(429).json({ error: 'Let’s take a short breather. Try again in a few minutes.' });
   const q = clip(b.q, 500); if (!q) return res.status(400).json({ error: 'Ask a question' });
   const camp = world().camps[parseInt(b.camp, 10)] || world().camps[0], item = camp.items.find((i) => i.id === b.item), leader = b.who === 'leader';
   const hist = (Array.isArray(b.history) ? b.history : []).slice(-8).filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string').map((m) => ({ role: m.role, content: clip(m.content, 600) }));
@@ -81,6 +82,36 @@ Rules:
     let audio; if (b.speak) try { audio = await speech(req, answer, b.voice === 'coral' ? 'coral' : 'ash'); } catch { /* the page reads it aloud itself */ }
     return res.status(200).json({ answer, audio });
   } catch (e) { console.error('climb ask', e?.message); return res.status(502).json({ error: 'The guide can’t answer just now. Ask your leader, and try again in a minute.' }); }
+}
+
+/* ---------- the people at the fire: a learner talks with an invented person, then sees their heart ---------- */
+const busy = (req, b, what, max) => { const d = /^[a-z0-9]{12,40}$/.test(String(b.dev || '')) ? b.dev : ip(req); return limited(what + ':' + d, max, 10 * 60e3) || limited(what + 'ip:' + ip(req), max * 15, 10 * 60e3); }; // a whole class may share one church connection
+const talk = (b) => (Array.isArray(b.history) ? b.history : []).slice(-40).filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim()).map((m) => ({ role: m.role, content: clip(m.content, 600) }));
+const MOODS = ['guarded', 'neutral', 'warm', 'sad', 'nervous', 'thinking', 'laugh', 'angry'], START = (p) => (/^E/.test(p.type) ? 26 : 12);
+const play = async (req, body) => { try { return await chat(req, { ...body, model: process.env.OPENAI_PEOPLE_MODEL || 'gpt-4.1' }, 22000); } catch (e) { console.error('climb people, first model', e?.message); return await chat(req, { ...body, model: 'gpt-4o-mini' }, 20000); } };
+async function meet(req, res, b) {
+  const p = byId(b.id), q = clip(b.q, 500); if (!p || !q) return res.status(400).json({ error: 'Say something first.' });
+  if (busy(req, b, 'meet', 60)) return res.status(429).json({ error: 'Let’s take a short breather. Try again in a few minutes.' });
+  const hist = talk(b), turns = hist.filter((m) => m.role === 'user').length; if (turns >= 30) return res.status(200).json({ say: '', over: true });
+  const was = turns ? Math.max(0, Math.min(100, parseInt(b.open, 10) || START(p))) : START(p), language = clip(b.language, 40) || 'English';
+  try {
+    const r = JSON.parse(await play(req, { temperature: 0.9, max_tokens: 400, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: character(p, { openness: was, language, turns }) }, ...hist.map((m) => (m.role === 'assistant' ? { role: 'assistant', content: JSON.stringify({ say: m.content }) } : m)), { role: 'user', content: q }] }));
+    const say = clip(r.say, 900); if (!say) throw new Error('empty'); const named = !!b.named || !!r.named || say.includes(p.name), care = r.care === true;
+    let cue = clip(r.cue, 120); if (!named) cue = cue.replace(new RegExp(p.name + '(’s|\'s)?', 'g'), (_, s) => (s ? 'Their' : 'They'));
+    return res.status(200).json({ say, cue, mood: MOODS.includes(r.mood) ? r.mood : 'neutral', open: Math.max(0, Math.min(100, Math.max(was - 18, Math.min(was + 15, parseInt(r.open, 10) || 0)))), named, name: named ? p.name : '', leave: !care && r.leave === true && turns >= 3, care });
+  } catch (e) { console.error('climb meet', p.id, e?.message); return res.status(502).json({ error: 'They didn’t hear you. Try that once more.' }); }
+}
+async function heart(req, res, b) { // their real story, and a word on how the talk went
+  const p = byId(b.id), hist = talk(b), said = hist.filter((m) => m.role === 'user').length; if (!p) return res.status(400).json({ error: 'Not found' });
+  if (said < 3) return res.status(409).json({ error: 'Stay a little longer first. Three honest tries, then you can see their heart.' });
+  if (busy(req, b, 'heart', 15)) return res.status(429).json({ error: 'Let’s take a short breather. Try again in a few minutes.' });
+  let word = null; try { const r = JSON.parse(await play(req, { temperature: 0.4, max_tokens: 500, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: coach(p, { language: clip(b.language, 40) || 'English' }) }, { role: 'user', content: 'THE CONVERSATION\n' + hist.map((m) => (m.role === 'user' ? 'LEARNER: ' : p.name.toUpperCase() + ': ') + m.content).join('\n') }] })); word = { landed: clip(r.landed, 500), missed: clip(r.missed, 500), better: clip(r.better, 400), next: clip(r.next, 400) }; } catch (e) { console.error('climb heart', e?.message); }
+  let person = reveal(p); const lang = clip(b.language, 40); if (lang && !/^English/i.test(lang)) try { const { life, faith, hidden, opens, closes, heart: inner, lead, manner } = person, t = JSON.parse(await chat(req, { model: 'gpt-4o-mini', temperature: 0.2, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: `Translate every value of this JSON into warm, plain ${lang}. Keep the keys, names and meaning exactly. Return JSON only.` }, { role: 'user', content: JSON.stringify({ life, faith, hidden, opens, closes, heart: inner, lead, manner }) }] })); for (const k of Object.keys(t)) if (k in person && typeof t[k] === 'string' && t[k].trim()) person[k] = t[k]; } catch (e) { console.error('climb heart translate', e?.message); }
+  return res.status(200).json({ person, word });
+}
+async function voice(req, res, b) {
+  const p = byId(b.id), text = clip(b.text, 500); if (!p || !text) return res.status(400).json({ error: 'Not found' }); if (busy(req, b, 'voice', 60)) return res.status(429).json({ error: 'Later' });
+  try { return res.status(200).json({ audio: await speech(req, text, p.voice) }); } catch { return res.status(502).json({ error: 'No voice just now' }); }
 }
 
 /* ---------- church groups ---------- */
@@ -167,6 +198,8 @@ export default async function handler(req, res) {
     let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } } b = b || {};
     try { if (new URL(req.headers.origin || req.headers.referer || '').host !== req.headers.host) return res.status(403).json({ error: 'Not allowed' }); } catch { return res.status(403).json({ error: 'Not allowed' }); }
     if (op === 'ask') return await ask(req, res, b);
+    if (op === 'meet') return await meet(req, res, b); if (op === 'heart') return await heart(req, res, b); if (op === 'voice') return await voice(req, res, b);
+    if (op === 'roster') return res.status(200).json({ people: PEOPLE.map(roster) }); // the instructor page
     if (['make', 'join', 'list', 'add', 'mod', 'tally', 'lead', 'where'].includes(op)) return await groups(req, res, op, b);
     return res.status(404).json({ error: 'Not found' });
   } catch (e) { console.error('climb', op, e?.message); return res.status(502).json({ error: 'Not available right now. Please try again.' }); }
