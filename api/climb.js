@@ -161,6 +161,7 @@ export default async function handler(req, res) {
   try {
     if (op === 't' && req.method === 'GET') return await translate(req, res);
     res.setHeader('Cache-Control', 'no-store');
+    if (op === 'where-am-i' && req.method === 'GET') { const n = (k) => { const v = parseFloat(req.headers[k]); return Number.isFinite(v) ? Math.round(v) : null; }; const lat = n('x-vercel-ip-latitude'), lon = n('x-vercel-ip-longitude'); res.setHeader('Cache-Control', 'private, max-age=3600'); return res.status(200).json(lat === null || lon === null ? {} : { lat, lon }); } // rounded to the nearest degree, only to set the sun; never stored
     if (op === 'photo' && req.method === 'GET') return await groups(req, res, op, { ...req.query, kind: 'wall' });
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ error: 'Method not allowed' }); }
     let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } } b = b || {};
