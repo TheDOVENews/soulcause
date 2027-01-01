@@ -41,6 +41,15 @@
       ]
     },
     {
+      "source": "/climb/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/danny-duvall/(.*)",
       "headers": [
         {

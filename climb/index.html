@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Rescue Climb | OutwardNow</title>
+<meta name="description" content="Someone is lost on the mountain. Climb to bring them home. Then go outward with the good news.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0D16">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OutwardNow">
+<meta property="og:url" content="https://soulcause.com/climb"><meta property="og:image" content="https://soulcause.com/climb/img/og.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A mountain at night with a lit trail to the top, and the words The Rescue Climb"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="The Rescue Climb"><meta property="og:description" content="Someone is lost on the mountain. Will you go?">
+<link rel="icon" href="/climb/img/icon.png" type="image/png"><link rel="apple-touch-icon" href="/climb/img/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/climb/climb.css?v=4">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="https://outwardnow.com"><img src="/climb/img/wheat.png" alt="" width="29" height="42"><span>OutwardNow</span></a><div class="tools"><button class="snd" type="button" data-sound="" aria-pressed="false" aria-label="Sound"><i></i><i></i><i></i><i></i></button><button class="btn small" type="button" data-open="base">Base Camp</button></div></header>
+<main>
+<section class="climb" id="climb" aria-label="The climb">
+<div class="stage">
+<canvas id="mountain" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
+<article class="beat" data-beat="0"><h1>The Rescue Climb</h1><p class="lead">Someone is lost on the mountain. We don’t climb for the view. We climb to bring them home.</p><div class="row"><button class="btn red" type="button" data-go="1">Start the climb</button><button class="btn" type="button" data-sound="t" aria-pressed="false">Turn sound on</button></div></article>
+<article class="beat" data-beat="1"><h2>Base Camp</h2><p class="lead">Before you can carry anyone, lay something down. Ready your heart. Find your partner.</p><div class="row"><button class="btn red" type="button" data-open="base">Begin Base Camp</button><button class="btn" type="button" data-camp="0">What’s here</button></div></article>
+<article class="beat" data-beat="2"><h2>Camp One</h2><p class="lead">The air gets thinner. Learn to pray, to use your tools, to take steady steps and to listen.</p><div class="row"><button class="btn" type="button" data-camp="1">What’s here</button></div></article>
+<article class="beat" data-beat="3"><h2>High Camp</h2><p class="lead">There’s a light up there, and it’s getting weaker. Find the one, and go to them.</p><div class="row"><button class="btn" type="button" data-camp="2">What’s here</button></div></article>
+<article class="beat" data-beat="4"><h2>The Summit</h2><p class="lead">You found them. Now stay, care and share Christ.</p><div class="row"><button class="btn" type="button" data-camp="3">What’s here</button></div></article>
+<article class="beat" data-beat="5"><h2>The Way Home</h2><p class="lead">One light went up. Two came down. Tell the story, and help the next climber.</p><div class="row"><button class="btn red" type="button" data-open="home">Begin The Way Home</button><button class="btn" type="button" data-camp="4">What’s here</button></div></article>
+<article class="beat" data-beat="6"><h2>OutwardNow</h2><p class="lead">The mountain was the training. Your town is the field. Lift up your eyes, and go share the good news.</p><div class="row"><button class="btn red" type="button" data-open="out">Go outward now</button><button class="btn" type="button" data-camp="5">What’s here</button></div></article>
+<nav class="camps" aria-label="Camps"><span class="rail"><i></i></span>
+<button type="button" data-go="6"><span>OutwardNow</span></button><button type="button" data-go="5"><span>The Way Home</span></button><button type="button" data-go="4"><span>The Summit</span></button><button type="button" data-go="3"><span>High Camp</span></button><button type="button" data-go="2"><span>Camp One</span></button><button type="button" data-go="1"><span>Base Camp</span></button></nav>
+</div>
+</section>
+<section class="take"><div class="wrap">
+<h2>Take it with you</h2>
+<p class="lead">One journey, on the screen in your hand or the booklet in your pocket.</p>
+<div class="two">
+<div class="way"><h3>On your phone or tablet</h3><p>Work through each lesson at your own pace. What you write stays on your device.</p><button class="btn red" type="button" data-open="base">Begin Base Camp</button></div>
+<div class="way"><h3>In your hands</h3><p>Print the eight-page booklets for your class, family or whole church.</p><ul class="dl"><li><a href="/climb/base-camp-booklet.pdf" download>Base Camp (PDF)</a></li><li><a href="/climb/the-way-home-booklet.pdf" download>The Way Home (PDF)</a></li><li><a href="/climb/outwardnow-booklet.pdf" download>OutwardNow (PDF)</a></li></ul></div>
+</div>
+<div class="books" id="books" aria-label="The six booklets"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>The Rescue Climb is part of <a href="https://outwardnow.com">OutwardNow</a>. Scripture from the King James Version.</p><p>In danger now, call 911. In crisis in the U.S., call or text 988.</p></div></footer>
+
+<dialog id="camp" aria-labelledby="campT"><div class="card"><button class="x" type="button" data-close aria-label="Close"></button><img id="campI" alt="" width="528" height="816"><div class="cardB"><h2 id="campT"></h2><p id="campD"></p><dl><dt>It asks for</dt><dd id="campA"></dd><dt>It shows you</dt><dd id="campS"></dd></dl><p class="verse" id="campV"></p><div class="row" id="campR"></div><div class="pn"><button type="button" data-step="-1">Camp below</button><button type="button" data-step="1">Camp above</button></div></div></div></dialog>
+
+<dialog id="base" class="lesson" aria-labelledby="baseT"><div class="sheet">
+<header><div class="bar"><h2 id="baseT">Base Camp</h2><button class="x" type="button" data-close aria-label="Close Base Camp"></button></div>
+<nav class="tabs" aria-label="Steps in Base Camp"><i class="line"><b></b></i><button type="button">Call</button><button type="button">Heart</button><button type="button">Partner</button><button type="button">Check</button></nav></header>
+<div class="view">
+<section class="pane"><div><h3 class="big">Someone is lost. Will you go?</h3><p class="verse">“…doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?” <cite>Luke 15:4</cite></p>
+<div class="flock" aria-hidden="true"></div>
+<p>The shepherd had ninety-nine who were fine. He counted, and he noticed. Love notices who isn’t here. Somewhere in your life there’s a person whose name you already know.</p></div>
+<div><h4>Your private card</h4><label>One person I want to pray for<input data-n="a" autocomplete="off" placeholder="Initials are fine"></label><label>One thing I need God to change in me<input data-n="b" autocomplete="off"></label><label>One small act of love<input data-n="c" autocomplete="off"></label></div></section>
+<section class="pane"><div><h3 class="big">Heart</h3><p>The higher you climb, the thinner the air, and the more every pound matters. Nobody else can see what’s in your pack. You can feel it.</p><p class="verse">“Who shall ascend into the hill of the LORD?… He shall receive… righteousness from the God of his salvation.” <cite>Psalm 24:3–5</cite></p><p>A clean heart is received. We don’t clean ourselves up to earn the climb. We let Him clean us.</p></div>
+<div><h4>What’s in your pack? Tap to lay it down.</h4><div class="pack"><div class="stones" id="inpack" aria-label="In your pack"></div></div><p class="ground">Laid down</p><div class="stones down" id="laid" aria-label="Laid down"></div><p id="packline" role="status"></p><label>This week I’ll practice<input data-n="d" autocomplete="off" placeholder="Ten minutes of prayer"></label></div></section>
+<section class="pane"><div><h3 class="big">Partnership</h3><p>Partners check each other before anyone leaves the ground. It isn’t an insult. It’s love paying attention.</p><p class="verse">“Two are better than one… For if they fall, the one will lift up his fellow.” <cite>Ecclesiastes 4:9–10</cite></p>
+<svg class="rope" viewBox="0 0 360 120" role="img" aria-label="A rope joining you and your partner"><path id="rope" d="M52 52 C120 130 240 130 308 52" fill="none" stroke="#C89B4A" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="44" r="30" fill="#2A241C"/><circle id="pc" cx="320" cy="44" r="30" fill="#FFFDF8" stroke="#2A241C" stroke-width="2" stroke-dasharray="5 5"/><text x="40" y="50" fill="#FFF6E3">You</text><text id="pn" x="320" y="50" fill="#2A241C">?</text></svg></div>
+<div><h4>Rope up</h4><label>My partner<input data-n="e" autocomplete="off"></label><label>One small promise<input data-n="f" autocomplete="off" placeholder="I’ll text you Tuesday at noon"></label><p>We keep private things private. We never keep a secret that leaves someone in danger.</p></div></section>
+<section class="pane"><div><h3 class="big">Camp check</h3><p>Take your time. When all four are ticked, you’ll see what Base Camp has to show you.</p><div class="checks"><label><input type="checkbox">I named one thing to lay down.</label><label><input type="checkbox">I chose one thing to practice this week.</label><label><input type="checkbox">I have a partner, a promise and a time.</label><label><input type="checkbox">I can say why love matters more than being impressive.</label></div><button class="btn ink again" type="button" hidden>See what Base Camp shows you</button></div>
+<div><label>One sentence for the next climber<textarea data-n="g" rows="3"></textarea></label><p>You’ll come back down this trail one day. Someone will need to hear it.</p><p class="fine">Your notes are saved only on this device. <button type="button" class="link erase">Erase my notes</button></p><p class="fine">In danger now, call 911. In crisis in the U.S., call or text 988.</p></div></section>
+</div>
+<footer><button class="btn ink back" type="button">Back</button><button class="btn red next" type="button">Next: Heart</button></footer>
+</div></dialog>
+
+<dialog id="reveal" aria-labelledby="rvT"><div class="rv"><div class="sun" aria-hidden="true"></div><p>What Base Camp shows you</p><h2 id="rvT">He came looking for me first.</h2><p class="verse">“We love him, because he first loved us.” <cite>1 John 4:19</cite></p><button class="btn red" type="button" id="onward">Climb on to Camp One</button><button class="btn" type="button" data-close>Stay at Base Camp</button></div></dialog>
+<noscript><style>.stage,.climb{height:auto!important}</style></noscript>
+<script type="module" src="/climb/climb.js?v=4"></script>
+</body>
+</html>
