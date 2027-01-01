@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import * as blob from '@vercel/blob';
 export const store = { put: blob.put, list: blob.list, get: blob.get, del: blob.del }; // tests swap these
 const put = (...a) => store.put(...a), list = (...a) => store.list(...a), get = (...a) => store.get(...a), del = (...a) => store.del(...a);
-import { byId, reveal, roster, PEOPLE, character, coach } from './_climb-people.js';
+import { byId, reveal, roster, PEOPLE, character, coach, signer, WAYS } from './_climb-people.js';
 export const config = { maxDuration: 60 };
 
 const GW = 'https://ai-gateway.vercel.sh';
@@ -88,18 +88,33 @@ Rules:
 const busy = (req, b, what, max) => { const d = /^[a-z0-9]{12,40}$/.test(String(b.dev || '')) ? b.dev : ip(req); return limited(what + ':' + d, max, 10 * 60e3) || limited(what + 'ip:' + ip(req), max * 15, 10 * 60e3); }; // a whole class may share one church connection
 const talk = (b) => (Array.isArray(b.history) ? b.history : []).slice(-40).filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim()).map((m) => ({ role: m.role, content: clip(m.content, 600) }));
 const MOODS = ['guarded', 'neutral', 'warm', 'sad', 'nervous', 'thinking', 'laugh', 'angry'], START = (p) => (/^E/.test(p.type) ? 26 : 12);
+// Asked about signing, the one who signs always says yes, whatever mood they're in.
+const ASKS = /sign language|\bASL\b|\b(do|can|does) (you|anyone|anybody)( here)?( \w+){0,4} sign\b|\binterpreter\b|\bdeaf\b/i;
 const play = async (req, body) => { try { return await chat(req, { ...body, model: process.env.OPENAI_PEOPLE_MODEL || 'gpt-4.1' }, 22000); } catch (e) { console.error('climb people, first model', e?.message); return await chat(req, { ...body, model: 'gpt-4o-mini' }, 20000); } };
 async function meet(req, res, b) {
   const p = byId(b.id), q = clip(b.q, 500); if (!p || !q) return res.status(400).json({ error: 'Say something first.' });
   if (busy(req, b, 'meet', 60)) return res.status(429).json({ error: 'Let’s take a short breather. Try again in a few minutes.' });
   const hist = talk(b), turns = hist.filter((m) => m.role === 'user').length; if (turns >= 30) return res.status(200).json({ say: '', over: true });
-  const was = turns ? Math.max(0, Math.min(100, parseInt(b.open, 10) || START(p))) : START(p), language = clip(b.language, 40) || 'English';
+  const was = turns ? Math.max(0, Math.min(100, parseInt(b.open, 10) || START(p))) : START(p), language = clip(b.language, 40) || 'English', how = WAYS.includes(b.how) ? b.how : 'voice', hands = p.deaf ? signer(p) : null, via = how === 'sign' && hands && b.via === hands.id ? hands.name : '';
+  const line = how === 'voice' ? (p.deaf ? '(out loud; you can’t hear this) ' + q : q) : `(${{ note: 'a written note', gesture: 'a gesture', sign: 'in sign' }[how]}) ${q}`;
   try {
-    const r = JSON.parse(await play(req, { temperature: 0.9, max_tokens: 400, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: character(p, { openness: was, language, turns }) }, ...hist.map((m) => (m.role === 'assistant' ? { role: 'assistant', content: JSON.stringify({ say: m.content }) } : m)), { role: 'user', content: q }] }));
-    const say = clip(r.say, 900); if (!say) throw new Error('empty'); const named = !!b.named || !!r.named || say.includes(p.name), care = r.care === true;
-    let cue = clip(r.cue, 120); if (!named) cue = cue.replace(new RegExp(p.name + '(’s|\'s)?', 'g'), (_, s) => (s ? 'Their' : 'They'));
-    return res.status(200).json({ say, cue, mood: MOODS.includes(r.mood) ? r.mood : 'neutral', open: Math.max(0, Math.min(100, Math.max(was - 18, Math.min(was + 15, parseInt(r.open, 10) || 0)))), named, name: named ? p.name : '', leave: !care && r.leave === true && turns >= 3, care });
+    const r = JSON.parse(await play(req, { temperature: 0.9, max_tokens: 400, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: character(p, { openness: was, language, turns, how, via }) }, ...hist.map((m) => (m.role === 'assistant' ? { role: 'assistant', content: JSON.stringify({ say: m.content }) } : m)), { role: 'user', content: line }] }));
+    const quiet = p.deaf && (how === 'voice' || how === 'gesture'), say = quiet ? '' : clip(r.say, 900), cue = clip(r.cue, 160), care = r.learner_in_danger === true; if (!say && !(quiet && cue)) throw new Error('empty');
+    const up = p.deaf ? { voice: 0, gesture: 8, note: 12, sign: 22 }[how] : 15, open = Math.max(0, Math.min(100, Math.max(was - 18, Math.min(was + up, parseInt(r.open, 10) || 0))));
+    return res.status(200).json({ say, cue, mood: MOODS.includes(r.mood) ? r.mood : 'neutral', open, leave: !care && r.leave === true && turns >= 3, care, ...(p.deaf ? { deaf: true } : {}), ...(p.sign && (r.help === true || ASKS.test(q)) ? { help: true } : {}) });
   } catch (e) { console.error('climb meet', p.id, e?.message); return res.status(502).json({ error: 'They didn’t hear you. Try that once more.' }); }
+}
+// What was said into the microphone, as words. The recording is turned into text and not kept.
+async function hear(req, res, b) {
+  const audio = String(b.audio || '').replace(/^data:[^,]*,/, ''), type = String(b.type || '').split(';')[0], g = gateway(req);
+  if (!/^audio\/(mp4|webm|ogg|mpeg|wav|aac|x-m4a)$/.test(type) || audio.length < 400 || audio.length > 3.6e6 || !/^[A-Za-z0-9+/=]+$/.test(audio)) return res.status(400).json({ error: 'I couldn’t hear that. Try again, or type it.' });
+  if (busy(req, b, 'hear', 80)) return res.status(429).json({ error: 'Let’s take a short breather. Try again in a few minutes.' });
+  if (!g) return res.status(503).json({ error: 'The microphone isn’t available. Type it instead.' });
+  for (const model of [process.env.CLIMB_EARS_MODEL || 'openai/gpt-transcribe', 'openai/whisper-1']) try {
+    const r = await fetch(GW + '/v4/ai/transcription-model', { method: 'POST', headers: { Authorization: `Bearer ${g}`, 'Content-Type': 'application/json', 'ai-gateway-protocol-version': '0.0.1', 'ai-transcription-model-specification-version': '4', 'ai-model-id': model }, body: JSON.stringify({ audio, mediaType: type }), signal: AbortSignal.timeout(20000) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || typeof j.text !== 'string') throw new Error(r.status + ' ' + JSON.stringify(j).slice(0, 160)); return res.status(200).json({ text: clip(j.text, 500) });
+  } catch (e) { console.error('climb hear', model, e?.message); }
+  return res.status(502).json({ error: 'I couldn’t hear that. Try again, or type it.' });
 }
 async function heart(req, res, b) { // their real story, and a word on how the talk went
   const p = byId(b.id), hist = talk(b), said = hist.filter((m) => m.role === 'user').length; if (!p) return res.status(400).json({ error: 'Not found' });
@@ -200,7 +215,7 @@ export default async function handler(req, res) {
     let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } } b = b || {};
     try { if (new URL(req.headers.origin || req.headers.referer || '').host !== req.headers.host) return res.status(403).json({ error: 'Not allowed' }); } catch { return res.status(403).json({ error: 'Not allowed' }); }
     if (op === 'ask') return await ask(req, res, b);
-    if (op === 'meet') return await meet(req, res, b); if (op === 'heart') return await heart(req, res, b); if (op === 'voice') return await voice(req, res, b);
+    if (op === 'meet') return await meet(req, res, b); if (op === 'heart') return await heart(req, res, b); if (op === 'hear') return await hear(req, res, b); if (op === 'voice') return await voice(req, res, b);
     if (op === 'roster') return !teacher ? res.status(403).json({ error: 'This part is for instructors. Open the instructor version with your instructor key.' }) : res.status(200).json({ people: PEOPLE.map(roster) }); // the instructor page
     if (['make', 'join', 'list', 'add', 'mod', 'tally', 'lead', 'where'].includes(op)) return await groups(req, res, op, b);
     return res.status(404).json({ error: 'Not found' });
