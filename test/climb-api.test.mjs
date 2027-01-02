@@ -63,5 +63,10 @@ test('the people: hidden until a real try, held to their own pace, and never giv
   // the microphone
   globalThis.fetch = async (u, o) => { sent = { u, b: JSON.parse(o.body) }; return { ok: true, status: 200, json: async () => ({ text: ' Mind if I sit? ' }) }; }; r = await call('hear', { audio: 'A'.repeat(800), type: 'audio/mp4;codecs=mp4a' }); assert.equal(r.code, 200); assert.equal(r.j.text, 'Mind if I sit?'); assert.ok(sent.u.endsWith('/transcription-model')); assert.equal(sent.b.mediaType, 'audio/mp4');
   r = await call('hear', { audio: 'A'.repeat(800), type: 'text/html' }); assert.equal(r.code, 400);
+  // ON Founders: everyone with the access key is in it, and only instructors lead it
+  badge = ''; r = await call('join', { code: 'FNDERS', dev: 'abcdefabcdefabcdef12' }); assert.equal(r.code, 200); assert.equal(r.j.name, 'ON Founders'); assert.equal(r.j.leader, false); assert.ok(!r.j.lk);
+  r = await call('lead', { code: 'FNDERS', dev: 'abcdefabcdefabcdef12', lk: 'AAAAAAAAAA', camp: 1, stop: 0 }); assert.equal(r.code, 401);
+  badge = '; climb_teach=' + createHash('sha256').update(process.env.CLIMB_TEACH_SHA256 + ':climb-teach-v1').digest('hex'); r = await call('join', { code: 'FNDERS', dev: 'abcdefabcdefabcdef12' }); assert.equal(r.j.leader, true); assert.match(r.j.lk, /^[0-9A-F]{10}$/);
+  const lk = r.j.lk; badge = ''; r = await call('lead', { code: 'FNDERS', dev: 'abcdefabcdefabcdef12', lk, camp: 2, stop: 1 }); assert.equal(r.code, 200, JSON.stringify(r.j)); r = await call('join', { code: 'FNDERS', dev: 'abcdefabcdefabcdef12', lk }); assert.equal(r.j.leader, true);
   globalThis.fetch = keep; if (key === undefined) delete process.env.AI_GATEWAY_API_KEY; else process.env.AI_GATEWAY_API_KEY = key;
 });

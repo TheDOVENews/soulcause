@@ -131,8 +131,10 @@ async function voice(req, res, b) {
 
 /* ---------- church groups ---------- */
 const CODE = /^[A-HJ-NP-Z2-9]{6}$/, DEV = /^[a-z0-9]{12,40}$/, KINDS = ['journal', 'wall', 'lines'], rnd = (n, a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789') => Array.from(crypto.randomBytes(n), (x) => a[x % a.length]).join('');
-const group = (code) => read(`climb/g/${code}.json`);
-async function groups(req, res, op, b) {
+// ON Founders: the standing group for everyone who comes in with the access key. Whoever holds the instructor key leads it.
+export const FOUNDERS = 'FNDERS'; const bossKey = () => (process.env.CLIMB_TEACH_SHA256 || '').toLowerCase(), founderKey = () => (bossKey() ? sha(bossKey() + ':on-founders').slice(0, 10).toUpperCase() : '');
+const group = async (code) => { const g = await read(`climb/g/${code}.json`); if (code !== FOUNDERS) return g; const lk = founderKey(), mine = { name: 'ON Founders', leader: lk ? sha(lk) : '', at: g?.at || new Date().toISOString() }; if (!g) await put(`climb/g/${code}.json`, JSON.stringify(mine), J); return mine; };
+async function groups(req, res, op, b, teacher) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({ error: 'Sharing isn’t switched on yet.' });
   const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), dev = String(b.dev || ''), camp = parseInt(b.camp, 10), kind = String(b.kind || '');
   if (op === 'make') {
@@ -141,7 +143,7 @@ async function groups(req, res, op, b) {
     if (!name) return res.status(400).json({ error: 'Give your group a name.' });
     if (!boss || sha(String(b.key || '').replace(/\s+/g, '').toLowerCase()) !== boss) return res.status(401).json({ error: 'That isn’t the instructor key. Ask whoever set up the climb for it.' });
     res.setHeader('Set-Cookie', `climb_teach=${sha(boss + ':climb-teach-v1')}; Path=/climb; Max-Age=7776000; HttpOnly; Secure; SameSite=Lax`);
-    const c = rnd(6), lk = rnd(10); await put(`climb/g/${c}.json`, JSON.stringify({ name, leader: sha(lk), at: new Date().toISOString() }), J);
+    let c = rnd(6); if (c === FOUNDERS) c = rnd(6); const lk = rnd(10); await put(`climb/g/${c}.json`, JSON.stringify({ name, leader: sha(lk), at: new Date().toISOString() }), J);
     return res.status(201).json({ code: c, leaderKey: lk, name });
   }
   if (!CODE.test(code)) return res.status(400).json({ error: 'Check the group code.' });
@@ -150,7 +152,7 @@ async function groups(req, res, op, b) {
   if (op === 'where') return res.status(200).json((await read(`climb/l/${code}.json`)) || {}); // where the leader has the group
   const g = await group(code); if (!g) return res.status(404).json({ error: 'We couldn’t find that group. Check the code with your leader.' });
   const isLeader = !!b.lk && sha(String(b.lk).toUpperCase().replace(/[^A-Z0-9]/g, '')) === g.leader;
-  if (op === 'join') return res.status(200).json({ name: g.name, leader: isLeader });
+  if (op === 'join') return res.status(200).json(code === FOUNDERS && teacher && g.leader ? { name: g.name, leader: true, lk: founderKey() } : { name: g.name, leader: isLeader });
   if (op === 'lead') { // the leader moves the group forward (a stop) or upward (a camp)
     if (!isLeader) return res.status(401).json({ error: 'That leader key didn’t match.' });
     const stop = parseInt(b.stop, 10); if (!(camp >= 0 && camp < 6) || !(stop >= 0 && stop < 20)) return res.status(400).json({ error: 'Bad request' });
@@ -217,7 +219,7 @@ export default async function handler(req, res) {
     if (op === 'ask') return await ask(req, res, b);
     if (op === 'meet') return await meet(req, res, b); if (op === 'heart') return await heart(req, res, b); if (op === 'hear') return await hear(req, res, b); if (op === 'voice') return await voice(req, res, b);
     if (op === 'roster') return !teacher ? res.status(403).json({ error: 'This part is for instructors. Open the instructor version with your instructor key.' }) : res.status(200).json({ people: PEOPLE.map(roster) }); // the instructor page
-    if (['make', 'join', 'list', 'add', 'mod', 'tally', 'lead', 'where'].includes(op)) return await groups(req, res, op, b);
+    if (['make', 'join', 'list', 'add', 'mod', 'tally', 'lead', 'where'].includes(op)) return await groups(req, res, op, b, teacher);
     return res.status(404).json({ error: 'Not found' });
   } catch (e) { console.error('climb', op, e?.message); return res.status(502).json({ error: 'Not available right now. Please try again.' }); }
 }
