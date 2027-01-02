@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import crypto from 'node:crypto';
-const KEY = 'godisgood33', want = crypto.createHash('sha256').update(KEY).digest('hex'); process.env.CLIMB_KEY_SHA256 = want; process.env.BLOB_READ_WRITE_TOKEN = 'test'; process.env.CLIMB_TEACH_SHA256 = crypto.createHash('sha256').update('teachkey2').digest('hex');
+const KEY = 'studentkey1', want = crypto.createHash('sha256').update(KEY).digest('hex'); process.env.CLIMB_KEY_SHA256 = want; process.env.BLOB_READ_WRITE_TOKEN = 'test'; process.env.CLIMB_TEACH_SHA256 = crypto.createHash('sha256').update('teachkey2').digest('hex');
 const pass = crypto.createHash('sha256').update(want + ':climb-v1').digest('hex');
 const { default: handler, store } = await import('../api/climb.js');
 const mem = new Map();
@@ -14,7 +14,7 @@ test('no pass, no entry', async () => { assert.equal((await call('list', {}, { n
 test('other sites cannot post', async () => { assert.equal((await call('join', { code: 'ABCDEF', dev: A }, { origin: 'https://evil.example' })).code, 403); });
 test('a group: make, join, notes, photos wait for the leader', async () => {
   assert.notEqual((await call('make', { name: 'First Church', key: 'wrong', dev: A })).code, 200);
-  assert.equal((await call('make', { name: 'First Church', key: 'GodIsGood33', dev: A })).code, 401, 'students cannot start a group');
+  assert.equal((await call('make', { name: 'First Church', key: 'Student Key1', dev: A })).code, 401, 'students cannot start a group');
   const m = await call('make', { name: 'First Church', key: 'Teach Key2', dev: A }); assert.match(m.h['Set-Cookie'], /^climb_teach=/); assert.equal(m.code, 201, JSON.stringify(m.body)); const { code, leaderKey } = m.body; assert.match(code, /^[A-HJ-NP-Z2-9]{6}$/);
   assert.notEqual((await call('join', { code: 'ZZZZZZ', dev: B })).code, 200);
   const j = await call('join', { code, dev: B }); assert.equal(j.body.name, 'First Church'); assert.equal(j.body.leader, false);
