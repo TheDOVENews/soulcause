@@ -110,11 +110,24 @@ async function hear(req, res, b) {
   if (!/^audio\/(mp4|webm|ogg|mpeg|wav|aac|x-m4a)$/.test(type) || audio.length < 400 || audio.length > 3.6e6 || !/^[A-Za-z0-9+/=]+$/.test(audio)) return res.status(400).json({ error: 'I couldn’t hear that. Try again, or type it.' });
   if (busy(req, b, 'hear', 80)) return res.status(429).json({ error: 'Let’s take a short breather. Try again in a few minutes.' });
   if (!g) return res.status(503).json({ error: 'The microphone isn’t available. Type it instead.' });
-  for (const model of [process.env.CLIMB_EARS_MODEL || 'openai/gpt-transcribe', 'openai/whisper-1']) try {
-    const r = await fetch(GW + '/v4/ai/transcription-model', { method: 'POST', headers: { Authorization: `Bearer ${g}`, 'Content-Type': 'application/json', 'ai-gateway-protocol-version': '0.0.1', 'ai-transcription-model-specification-version': '4', 'ai-model-id': model }, body: JSON.stringify({ audio, mediaType: type }), signal: AbortSignal.timeout(20000) });
-    const j = await r.json().catch(() => ({})); if (!r.ok || typeof j.text !== 'string') throw new Error(r.status + ' ' + JSON.stringify(j).slice(0, 160)); return res.status(200).json({ text: clip(j.text, 500) });
-  } catch (e) { console.error('climb hear', model, e?.message); }
-  return res.status(502).json({ error: 'I couldn’t hear that. Try again, or type it.' });
+  try { return res.status(200).json({ text: (await transcribe(req, audio, type)).text }); } catch { return res.status(502).json({ error: 'I couldn’t hear that. Try again, or type it.' }); }
+}
+/* Speech to words. Three services in turn, because a phone's recording is not always to one service's liking. */
+async function transcribe(req, audio, type) {
+  const g = gateway(req); let last;
+  for (const model of [process.env.CLIMB_EARS_MODEL || 'openai/gpt-transcribe', 'openai/whisper-1', 'deepgram/nova-3']) try {
+    const r = await fetch(GW + '/v4/ai/transcription-model', { method: 'POST', headers: { Authorization: `Bearer ${g}`, 'Content-Type': 'application/json', 'ai-gateway-protocol-version': '0.0.1', 'ai-transcription-model-specification-version': '4', 'ai-model-id': model }, body: JSON.stringify({ audio, mediaType: type }), signal: AbortSignal.timeout(15000) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || typeof j.text !== 'string') throw new Error(r.status + ' ' + JSON.stringify(j).slice(0, 200)); return { text: clip(j.text, 500), model };
+  } catch (e) { last = e; console.error('climb hear', model, type, Math.round(audio.length * .75 / 1024) + 'kB', e?.message); }
+  throw last;
+}
+/* A check from outside that the people answer, speak and hear on the live site. Opens only with the instructor key's own fingerprint. */
+async function selftest(req, res) {
+  const boss = (process.env.CLIMB_TEACH_SHA256 || '').toLowerCase(); if (!boss || String(req.query.t || '') !== sha(boss + ':selftest') || limited('st:' + ip(req), 40, 3600e3)) return res.status(404).json({ error: 'Not found' });
+  const out = { gateway: Boolean(gateway(req)), people: {} }, ids = String(req.query.ids || '').split(',').map(byId).filter(Boolean).slice(0, 7);
+  await Promise.all([...ids.map(async (p) => { const t = Date.now(); try { const how = p.deaf ? 'note' : 'voice', j = JSON.parse(await play(req, { temperature: 0.9, max_tokens: 400, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: character(p, { openness: START(p), turns: 0, how }) }, { role: 'user', content: (p.deaf ? '(a written note) ' : '') + 'Hi there. Mind if I sit here for a minute?' }] })); out.people[p.id] = { ok: Boolean(clip(j.say, 900)), say: clip(j.say, 160), cue: clip(j.cue, 100), mood: j.mood, ms: Date.now() - t }; } catch (e) { out.people[p.id] = { ok: false, error: String(e?.message).slice(0, 160), ms: Date.now() - t }; } }),
+    ...(req.query.ears ? [(async () => { const t = Date.now(); try { const audio = await speech(req, 'Hi there. Mind if I sit here for a minute?', 'alloy'); out.voice = Math.round(audio.length * .75 / 1024) + ' kB'; const h = await transcribe(req, audio, 'audio/mpeg'); out.heard = h.text; out.ears = h.model; out.ears_ms = Date.now() - t; } catch (e) { out.ears_error = String(e?.message).slice(0, 200); } })()] : [])]);
+  return res.status(200).json(out);
 }
 async function heart(req, res, b) { // their real story, and a word on how the talk went
   const p = byId(b.id), hist = talk(b), said = hist.filter((m) => m.role === 'user').length; if (!p) return res.status(400).json({ error: 'Not found' });
@@ -202,6 +215,7 @@ async function groups(req, res, op, b, teacher) {
 
 export default async function handler(req, res) {
   res.setHeader('X-Robots-Tag', 'noindex');
+  if (req.query.op === 'selftest' && req.method === 'GET') { res.setHeader('Cache-Control', 'no-store'); return selftest(req, res); }
   // Only requests that came through the lock on /climb carry this pass.
   const want = (process.env.CLIMB_KEY_SHA256 || '').toLowerCase(), pass = /(?:^|;\s*)climb_pass=([^;]+)/.exec(req.headers.cookie || '');
   if (!want && process.env.VERCEL) return res.status(503).json({ error: 'Not available right now.' });
